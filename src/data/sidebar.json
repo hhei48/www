@@ -30,11 +30,6 @@
         "icon": "trophy.svg"
     },
     {
-        "href": "/education/",
-        "text": "/education",
-        "icon": "education.svg"
-    },
-    {
         "href": "/contact/",
         "text": "/contact",
         "icon": "email-sidebar.svg"
