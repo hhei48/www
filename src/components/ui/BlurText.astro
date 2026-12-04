@@ -1,0 +1,78 @@
+---
+// From SpellUI
+interface Props {
+    text: string
+    class?: string
+    stagger?: number
+    duration?: number
+}
+
+const {
+    text,
+    class: className = "",
+    stagger = 0.3,
+    duration = 0.5,
+} = Astro.props
+
+const words = text.split(" ")
+let charIndex = 0
+const delay = () => `animation-delay:${(charIndex++ * stagger).toFixed(3)}s`
+---
+
+<span
+    class:list={[
+        "blur-text inline-flex flex-wrap",
+        "[&_.blur-char]:inline-block [&_.blur-char]:translate-y-3 [&_.blur-char]:animate-[blur-reveal_var(--blur-duration)_ease-out_forwards_paused] [&_.blur-char]:opacity-0 [&_.blur-char]:blur-md",
+        "motion-reduce:[&_.blur-char]:translate-none motion-reduce:[&_.blur-char]:animate-none motion-reduce:[&_.blur-char]:opacity-100 motion-reduce:[&_.blur-char]:blur-none",
+        className,
+    ]}
+    style={`--blur-duration:${duration}s`}
+>
+    <span class="sr-only">{text}</span>
+    {words.map((word, wordIndex) => (
+        <span class="inline-flex whitespace-nowrap" aria-hidden="true">
+            {Array.from(word).map((char) => (
+                <span class="blur-char" style={delay()}>{char}</span>
+            ))}
+            {wordIndex < words.length - 1 && (
+                <span class="blur-char" style={delay()}>&nbsp;</span>
+            )}
+        </span>
+    ))}
+</span>
+
+<style>
+    .blur-text.in-view .blur-char {
+        animation-play-state: running;
+    }
+    @keyframes blur-reveal {
+        to {
+            opacity: 1;
+            filter: blur(0);
+            translate: 0 0;
+        }
+    }
+</style>
+
+<script>
+    const reveal = () => {
+        const els = document.querySelectorAll<HTMLElement>(".blur-text")
+        if (!("IntersectionObserver" in window)) {
+            els.forEach((el) => el.classList.add("in-view"))
+            return
+        }
+        const io = new IntersectionObserver(
+            (entries) => {
+                for (const entry of entries) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("in-view")
+                        io.unobserve(entry.target)
+                    }
+                }
+            },
+            { threshold: 0.1 }
+        )
+        els.forEach((el) => io.observe(el))
+    }
+    document.addEventListener("astro:page-load", reveal)
+</script>

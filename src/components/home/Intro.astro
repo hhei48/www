@@ -1,0 +1,24 @@
+---
+import { Image } from "astro:assets"
+import WaveGIF from "@/assets/images/wave.gif"
+---
+
+<span
+    class="text-base leading-7 text-foreground/50 mt-8 px-4 group-data-[wrapped]/hero:text-center sm:px-20"
+>
+    Hi <Image
+        class="inline"
+        width="24"
+        height="24"
+        src={WaveGIF}
+        alt="wave gif"
+    /> my name is Hadrian! Nice to meet you. Welcome to www.hadrian.cc, my
+    little corner on the world wide web. Feel free to poke around using the nav
+    bar on top/left, or keep scrolling till you reach the footer. You can
+    contact me <a href="/contact/" class="underline">here</a>.
+    <br />
+    <br />
+    I'm currently focusing on my studies to increase my chances of getting into
+    a university, alongside a few hobbies that I will not sacrafice for
+    academics.
+</span>

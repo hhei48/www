@@ -1,0 +1,42 @@
+[
+    {
+        "title": "Building projects",
+        "description": "I build software that looks nice, works quickly, hassle free, and useful. Basically, a useful and optimized software with good a UI/UX/DX/Product design. I build projects because it solves a need of mine and because it's fun! I keep (most) AI out of personal projects because I want to learn (I know how to use modern AI infra). I primarly code in C++, Go, Python, Astro, with a few more languages, frameworks, and libraries. I am self taught, and actively expanding my software engineering knowledge (Rust, Cybersecurity, GTK4) and getting into hardware projects to integrate software better into real life (electronics, PCBs, CAD). I hope I can contribute to impactful open source projects in the future. ",
+        "image": "build.webp"
+    },
+    {
+        "title": "Hack Club & Community",
+        "description": "I am part of Hack Club, and I co-organized CampfireHK and ScrapyardHK (failed), and helped out on HavenHK with a few of the amazing local Hack clubbers. It's pretty fun to see people are enjoying technology and learning new things, and I hope I can get more involved with the community in the future. ",
+        "image": "hackclub.webp"
+    },
+    {
+        "title": "Linux & Customization",
+        "description": "I like customizing stuff like ricing Linux (I use NixOS btw), making keyboards, building PCs, and more. Heck, maybe my love for building projects is just becuase I can \"customize\" the project to my likings. Btw I am a massive tech specs nerd because of this. I like ricing so I fell into the rabbit hole of Linux. Typing this on NixOS (on my 3rd seperate rice) and I've used a lot of distros/DE/WM for the past few years (more on the /projects page). I also self host things like OpenWebUI and navidrome.",
+        "image": "linux.webp"
+    },
+    {
+        "title": "Computer Science",
+        "description": "Since I like competitive programming, I found computational science interesting as well. I self taught some DSA, system design, cybersecurity, cryptography, and more, but they are not math heavy. I am planning to study computer science in university (with co-op hopefully) to significantlty expand my CS knowledge, especially in the math way. ",
+        "image": "cs.webp"
+    },
+    {
+        "title": "Ice Hockey",
+        "description": "I like hockey because skating quickly, shooting pucks, and stickhandling just feel fun for some reason. The sounds of a puck hitting a stick and metal blades runnning on ice sounds like music to my ears. I currently play in rec leagues and practice 1-2 times a week. I used to play ball hockey for the school team, but I switched to ice hockey in feburary 2026. Btw I am a hockey gear specs nerd. ",
+        "image": "icehockey.webp"
+    },
+    {
+        "title": "Competitive Programming",
+        "description": "I found solving these \"algorithmic puzzles\" quite fun and used to live on HKOJ, CodeForces, and LeetCode, but I have slowed down in these few years. Hope I can pick it back up at the end of high school. Fun fact, I started building projects because my teamates in my school team says its a little tedious to test solutions without a code editor integrated into the coding platform. So I built the first version of Umpire (called Judgel back then), you can view it on GitHub.  ",
+        "image": "cp.webp"
+    },
+    {
+        "title": "Privacy & Security",
+        "description": "I'm getting into cybersecurity and privacy as I am learning blue/red teaming and cryptography. In the past year, I started using GrapheneOS, hardens my tech stuff, have better personal opsec practices, self host things, and more privacy and security conscious. I don't have a lot of write about since I just started everything a few year ago.",
+        "image": "pri-sec.webp"
+    },
+    {
+        "title": "Other very casual hobbies",
+        "description": "I have a few more very very very casual hobbies like cooking (on the weekends), some finance and business stuff, watching documentries about random stuff in the world, and thats about it. All of my hobbies are pretty nerdy (maybe except ice hockey and cooking). Oh also, thank you for scrolling to the end!",
+        "image": "others.webp"
+    }
+]

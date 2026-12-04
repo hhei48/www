@@ -1,0 +1,15 @@
+---
+import ContactCard from "@/components/contact/ContactCard.astro"
+import PGPCard from "@/components/contact/PGPCard.astro"
+import SectionHeader from "@/components/ui/SectionHeader.astro"
+import Page from "@/layouts/Page.astro"
+---
+
+<Page title="Hadrian">
+    <SectionHeader
+        description="Feel free to shoot me a message via email! You can expect a quick reply, within 24 hours. I'm open to projects, events, and work. In Hong Kong (UTC+8) or remote."
+        >contact</SectionHeader
+    >
+    <ContactCard />
+    <PGPCard />
+</Page>

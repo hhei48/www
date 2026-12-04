@@ -1,0 +1,86 @@
+---
+import ChevronDownIcon from "@/assets/icons/chevron-down.svg"
+
+interface Props {
+    id: string
+    items: string[]
+}
+
+const { id, items } = Astro.props
+const previewCount = 3
+const hasMore = items.length > previewCount
+---
+
+{items.length > 0 && (
+    <div class="group/job mt-5" data-job-description data-expanded={hasMore ? "false" : "true"}>
+        <ul id={id} role="list" class="block list-none overflow-hidden pr-4 pb-2 text-sm leading-6 text-foreground/70 [&>li+li]:mt-3">
+            {items.map((description, index) => (
+                <li
+                    class="relative pl-8 before:absolute before:top-3 before:left-4 before:size-1 before:-translate-x-1/2 before:-translate-y-1/2 before:rounded-full before:bg-theme"
+                    data-extra-bullet={index >= previewCount || undefined}
+                    hidden={index >= previewCount}
+                >
+                    {index === previewCount - 1 && hasMore ? (
+                        <span class="relative block">
+                            <span class="block group-data-[expanded=false]/job:[mask-image:linear-gradient(to_bottom,black_50%,transparent)]">{description}</span>
+                            <span aria-hidden="true" class="pointer-events-none absolute inset-0 block opacity-0 blur-[1.5px] [mask-image:linear-gradient(to_bottom,transparent_50%,black)] transition-opacity duration-260 ease-in-out group-data-[expanded=false]/job:opacity-80 motion-reduce:transition-none">{description}</span>
+                        </span>
+                    ) : <span class="block">{description}</span>}
+                </li>
+            ))}
+        </ul>
+        {hasMore && (
+            <button type="button" data-description-toggle class="group/toggle relative z-10 flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 bg-linear-to-b from-card/0 via-card via-45% to-card pt-2 pb-1 text-sm text-foreground/60 transition-[margin-top,padding-top,color] duration-260 ease-in-out group-data-[expanded=false]/job:-mt-8 group-data-[expanded=false]/job:pt-6 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-theme motion-reduce:transition-none" aria-expanded="false" aria-controls={id}>
+                <ChevronDownIcon class="size-5 shrink-0 transition-[rotate,color] duration-260 group-aria-expanded/toggle:rotate-180 motion-reduce:transition-none" width={20} height={20} aria-hidden="true" />
+                <span>View more</span>
+                <ChevronDownIcon class="size-5 shrink-0 transition-[rotate,color] duration-260 group-aria-expanded/toggle:rotate-180 motion-reduce:transition-none" width={20} height={20} aria-hidden="true" />
+            </button>
+        )}
+    </div>
+)}
+
+<script>
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
+
+    // One listener also handles cards inserted by Astro page navigation.
+    document.addEventListener("click", (event) => {
+        const button =
+            event.target instanceof Element
+                ? event.target.closest<HTMLButtonElement>(
+                      "[data-description-toggle]"
+                  )
+                : null
+        if (!button) return
+        const description = button.closest<HTMLElement>(
+            "[data-job-description]"
+        )
+        const label = button.querySelector("span")
+        const list = description?.querySelector("ul")
+        if (!description || !label || !list) return
+
+        const shouldAnimate = !reducedMotion.matches
+        const startHeight = shouldAnimate
+            ? list.getBoundingClientRect().height
+            : 0
+        // Capture the current height before reversing an unfinished animation.
+        list.getAnimations().forEach((animation) => animation.cancel())
+
+        const expanded = button.getAttribute("aria-expanded") !== "true"
+        button.setAttribute("aria-expanded", String(expanded))
+        description.dataset.expanded = String(expanded)
+        list.querySelectorAll<HTMLElement>("[data-extra-bullet]").forEach(
+            (bullet) => {
+                bullet.hidden = !expanded
+            }
+        )
+        label.textContent = expanded ? "View less" : "View more"
+
+        if (shouldAnimate) {
+            const endHeight = list.getBoundingClientRect().height
+            list.animate(
+                [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
+                { duration: 260, easing: "ease-in-out" }
+            )
+        }
+    })
+</script>

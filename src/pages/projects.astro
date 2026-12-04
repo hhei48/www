@@ -1,0 +1,51 @@
+---
+import GithubIcon from "@/assets/icons/github.svg"
+import RobotIcon from "@/assets/icons/robot.svg"
+import ProjectCard from "@/components/projects/ProjectCard.astro"
+import HeaderLink from "@/components/ui/HeaderLink.astro"
+import SectionHeader from "@/components/ui/SectionHeader.astro"
+import projects from "@/data/projects.json"
+import Page from "@/layouts/Page.astro"
+---
+
+<Page title="Hadrian">
+    <div
+        class="flex flex-col-reverse items-start sm:flex-row sm:justify-between"
+    >
+        <SectionHeader
+            description='Featured projects I built as a certified SpaghettiCode™ production engineer. I built these projects either because I need to use them or purely for fun! You can find all of my public repositories on GitHub (top right corner). The "Time Tracked" section reflects my active coding time, tracked using wakapi or hackatime.'
+            >projects</SectionHeader
+        >
+        <HeaderLink
+            href="https://github.com/hhei48?tab=repositories"
+            label="GitHub"
+            icon={GithubIcon}
+        />
+    </div>
+    <div class="p-6 rounded-2xl -mt-6 mb-12 bg-card/35 border-2 border-border">
+        <div class="flex gap-2 mb-2">
+            <RobotIcon width={20} height={20} aria-hidden="true" />
+            <div class="font-bold text-xl">AI Usage</div>
+        </div>
+        <div class="text-foreground/60">
+            My public personal projects aren't vibe coded with AI because I want
+            to learn. I treat AI as a tool for repetitive tasks I know how to
+            do, for code reviews, or to pull me out of debugging rabbit holes.
+            To AI hyping sheeples or anti AI blowhards: AI is neither magic nor
+            a virus. It's a modern tool, useful in some cases, but never all. I
+            don't hate AI, I don't worship AI, I can utilize modern
+            infrastructure.
+        </div>
+    </div>
+    <div class="flex flex-col gap-12">
+        {projects.map((project, index) => <ProjectCard project={project} index={index} />)}
+    </div>
+    <div class="text-center mt-16 text-xl">
+        You can find more of my projects on
+        <a
+            class="underline hover:text-theme duration-300 decoration-theme transition-color"
+            href="https://github.com/hhei48?tab=repositories"
+            >GitHub</a
+        >
+    </div>
+</Page>

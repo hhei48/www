@@ -1,0 +1,52 @@
+---
+import { Image } from "astro:assets"
+import type { ImageMetadata } from "astro"
+import type interests from "@/data/about.json"
+
+interface Props {
+    interest: (typeof interests)[number]
+    position: number
+    total: number
+}
+
+const { interest, position, total } = Astro.props
+const images = import.meta.glob<{ default: ImageMetadata }>(
+    "/src/assets/images/*.{webp,png,jpg,jpeg,avif}",
+    { eager: true }
+)
+const image = interest.image
+    ? images[`/src/assets/images/${interest.image}`]?.default
+    : undefined
+if (interest.image && !image)
+    throw new Error(`Missing About image: ${interest.image}`)
+---
+
+<article
+    class="group/interest grid grid-cols-1 items-center gap-5 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-8"
+    aria-label={`${position} of ${total}: ${interest.title}`}
+>
+    <div
+        class="relative aspect-video w-full overflow-clip sm:aspect-square rounded-2xl border-2 border-border bg-card transition-colors duration-200 group-hover/interest:border-theme motion-reduce:transition-none"
+        aria-hidden="true"
+    >
+        {image && (
+            <Image class="mx-auto aspect-square h-full w-auto object-cover sm:w-full" src={image} alt="" width={384} height={384} widths={[192, 384, 768]} sizes="(min-width: 640px) 192px, 100vw" format="webp" loading="lazy" decoding="async" />
+        )}
+    </div>
+    <div class="min-w-0">
+        <div class="flex items-center gap-4">
+            <span
+                class="text-2xl text-theme mb-2 leading-snug font-bold wrap-anywhere md:text-3xl"
+                >{position}</span
+            >
+            <div
+                class="mb-4 text-2xl leading-snug font-bold wrap-anywhere underline decoration-theme decoration-wavy decoration-2 underline-offset-4 md:text-3xl"
+            >
+                {interest.title}
+            </div>
+        </div>
+        <p class="text-base leading-7 text-foreground/60">
+            {interest.description}
+        </p>
+    </div>
+</article>

@@ -1,0 +1,47 @@
+---
+import { Image } from "astro:assets"
+import type { ImageMetadata } from "astro"
+import type awards from "@/data/awards.json"
+
+interface Props {
+    award: (typeof awards)[number] & { ranking?: string }
+    index: number
+}
+
+const { award, index } = Astro.props
+
+const images = import.meta.glob<{ default: ImageMetadata }>(
+    "/src/assets/images/*.webp",
+    { eager: true }
+)
+const image = images["/src/assets/images/" + award.image]?.default
+---
+
+<article
+    class="flex flex-col overflow-hidden rounded-3xl border-2 border-border bg-card transition-colors duration-200 hover:border-theme motion-reduce:transition-none sm:flex-row"
+>
+    <div
+        class="flex shrink-0 items-center border-b-2 border-b-border sm:w-72 sm:border-r-2 sm:border-b-0"
+    >
+        <Image
+            src={image}
+            alt={award.title + " preview"}
+            width={image.width}
+            height={image.height}
+            widths={[288, 576]}
+            sizes="(min-width: 640px) 288px, calc(100vw - 104px)"
+            class="aspect-video size-full object-cover"
+            format="webp"
+            loading={index === 0 ? "eager" : "lazy"}
+            fetchpriority={index === 0 ? "high" : "auto"}
+            decoding="async"
+        />
+    </div>
+    <div class="flex min-w-0 flex-col justify-center gap-1 p-6">
+        <h3 class="text-2xl font-bold text-theme">{award.achievement}</h3>
+        <div class="wrap-anywhere">{award.title}</div>
+        <div class="text-foreground/60">{award.institution}</div>
+        {award.ranking && <div class="text-sm text-foreground/45">{award.ranking}</div>}
+        <div class="text-sm text-foreground/45">{award.date}</div>
+    </div>
+</article>

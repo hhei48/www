@@ -1,0 +1,21 @@
+---
+import type { AstroInstance } from "astro"
+
+interface Props {
+    href: string
+    label: string
+    icon: AstroInstance["default"]
+}
+
+const { href, label, icon: Icon } = Astro.props
+---
+
+<a
+    class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border-2 bg-card/35 px-5 py-4 transition-colors duration-200 hover:border-theme hover:bg-card/60 motion-reduce:transition-none max-sm:mb-4 max-sm:py-3"
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+>
+    <Icon width={20} height={20} aria-hidden="true" />
+    {label}
+</a>

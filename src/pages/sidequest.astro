@@ -1,0 +1,16 @@
+---
+import SidequestSection from "@/components/sidequest/SidequestSection.astro"
+import SectionHeader from "@/components/ui/SectionHeader.astro"
+import sidequests from "@/data/sidequest.json"
+import Page from "@/layouts/Page.astro"
+---
+
+<Page title="Hadrian">
+    <SectionHeader
+        description="Sidequests I did for fun and gaining XP points to level up."
+        >sidequest</SectionHeader
+    >
+    <div class="@container mx-auto w-full max-w-(--content-width)">
+        <SidequestSection id="sidequests" entries={sidequests} />
+    </div>
+</Page>

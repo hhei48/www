@@ -1,0 +1,68 @@
+{
+    "email": {
+        "service": "Email",
+        "username": "notc@hadri.ac",
+        "href": "mailto:notc@hadri.ac",
+        "icon": "email.svg"
+    },
+    "discord": {
+        "service": "Discord",
+        "username": "hhei48",
+        "href": null,
+        "icon": "discord.svg"
+    },
+    "whatsapp": {
+        "service": "WhatsApp",
+        "username": "@hhei48",
+        "href": null,
+        "icon": "whatsapp.svg"
+    },
+    "github": {
+        "service": "GitHub",
+        "username": "@hhei48",
+        "href": "https://github.com/hhei48?tab=repositories",
+        "icon": "github.svg"
+    },
+    "hackclub": {
+        "service": "Hack Club",
+        "username": "@Hadrian",
+        "href": "https://hackclub.enterprise.slack.com/team/U0823F7Q4QK",
+        "icon": "hackclub.svg"
+    },
+    "linkedin": {
+        "service": "LinkedIn",
+        "username": "Hadrian",
+        "href": "https://www.linkedin.com/in/hhei48/",
+        "icon": "linkedin.svg"
+    },
+    "codeforces": {
+        "service": "CodeForces",
+        "username": "udontur",
+        "href": "https://codeforces.com/profile/udontur",
+        "icon": "codeforces.svg"
+    },
+    "leetcode": {
+        "service": "LeetCode",
+        "username": "@hhei48",
+        "href": "https://leetcode.com/u/hhei48/",
+        "icon": "leetcode.svg"
+    },
+    "osu": {
+        "service": "Osu Mania",
+        "username": "udonturosu",
+        "href": "https://osu.ppy.sh/users/37936355",
+        "icon": "osu.svg"
+    },
+    "steam": {
+        "service": "Steam",
+        "username": "Hadrian",
+        "href": "https://steamcommunity.com/id/hhei48",
+        "icon": "steam.svg"
+    },
+    "resume": {
+        "service": "Résumé",
+        "username": "Open",
+        "href": "https://raw.githubusercontent.com/hhei48/rcv/refs/heads/main/resume/Hadrian's%20Resume.pdf",
+        "icon": "resume.svg"
+    }
+}

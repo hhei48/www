@@ -1,0 +1,63 @@
+[
+    {
+        "title": "Lead Co-organizer",
+        "companyName": "CampfireHK",
+        "projectType": "Hackathon (Game jam)",
+        "image": "campfire.webp",
+        "jobItems": [
+            "Worked on a lot lot lot of things like logistics, designing, event operations, planning the finances, toilet cleaning, ...",
+            "2 day game jam for 60+ participants and ~HK$22,000 from 15 sponsors",
+            "Collaborated with a team of 3 core organizer and mutliple volunteers and sponsors",
+            "Ensured the participants walked away with friends, a game, and some fun with prizes, mini events, and a good experience",
+            "I admit I messed up at the end because of a wonkey submission system. Apparently a few people says I handeled it calmly. I will improve next time. "
+        ],
+        "date": "Nov 2025 - Mar 2026",
+        "time": "5 months"
+    },
+    {
+        "title": "Organizer",
+        "companyName": "DSC Hack the Future",
+        "projectType": "Hackathon",
+        "image": "no-photos.webp",
+        "jobItems": [
+            "Organized an offical school ELW event with 20+ participants",
+            "Collaborated with teachers and vice principals for event planning and operations",
+            "Taught python and some computer skills"
+        ],
+        "date": "Oct 2025 - Nov 2025",
+        "time": "2 months"
+    },
+    {
+        "title": "Committe",
+        "companyName": "WYHK Competitive Programming Team",
+        "projectType": "School team",
+        "image": "wyhk-cp.webp",
+        "jobItems": [
+            "Promote the team and helped with regular team operations",
+            "Taught junior teamates C++ and some beginner algorithms",
+            "Competed in various contests like CCC (Honor Roll) and HKSSCC (Silver)"
+        ],
+        "date": "Late 2022 - Late 2023",
+        "time": "1 year"
+    },
+    {
+        "title": "Volunteer",
+        "companyName": "Haven Hong Kong",
+        "projectType": "Hackathon",
+        "image": "haven.webp",
+        "jobItems": ["I just helped around with whatever I can"],
+        "date": "Nov 2026",
+        "time": "1 day"
+    },
+    {
+        "title": "Failed Organizer",
+        "companyName": "ScrapyardHK",
+        "projectType": "Hackathon (Failed)",
+        "image": "scrapyardhk.webp",
+        "jobItems": [
+            "Failed because of poor communication, the lack of venue, and my lack of effort"
+        ],
+        "date": "Late 2024 - Early 2025",
+        "time": "~3 months"
+    }
+]

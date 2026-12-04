@@ -1,0 +1,25 @@
+---
+import { Image } from "astro:assets"
+import errorImage from "@/assets/images/error404.webp"
+import SectionHeader from "@/components/ui/SectionHeader.astro"
+import Page from "@/layouts/Page.astro"
+---
+
+<Page title="404 Not Found">
+    <SectionHeader description="Oops, you found a meme :)"
+        >????????</SectionHeader
+    >
+    <Image
+        src={errorImage}
+        alt="404 not found meme"
+        width={errorImage.width}
+        height={errorImage.width}
+        widths={[256, 384, errorImage.width]}
+        sizes="(min-width: 768px) min(512px, calc(100vw - 304px)), min(512px, calc(100vw - 104px))"
+        class="mx-auto aspect-square h-auto w-full max-w-128 rounded-3xl border-2 border-theme bg-card object-cover"
+        format="webp"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+    />
+</Page>

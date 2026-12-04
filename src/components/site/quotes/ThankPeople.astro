@@ -1,0 +1,26 @@
+<div>
+    <div class="text-foreground/50 text-center">
+        Thank
+        <span>
+            {["Y", "o", "u", "!"].map((char, index) => (
+                <span
+                    class="inline-block animate-[thank-bounce_0.4s_infinite_alternate] motion-reduce:animate-none"
+                    style={`animation-delay:${index * 0.05}s`}
+                >{char}</span>
+            ))}
+        </span>
+        for visiting my little corner of the
+        <span class="italic">World's Wired Wilderness</span>!
+    </div>
+</div>
+
+<style>
+    @keyframes thank-bounce {
+        0% {
+            transform: translateY(0px);
+        }
+        100% {
+            transform: translateY(-16px);
+        }
+    }
+</style>

@@ -1,0 +1,38 @@
+---
+import Age from "./quotes/Age.astro"
+import Dive from "./quotes/Dive.astro"
+import Fall from "./quotes/Fall.astro"
+import Larp from "./quotes/Larp.astro"
+import ThankPeople from "./quotes/ThankPeople.astro"
+
+// Need manual import
+const quotes = [ThankPeople, Age, Dive, Larp, Fall]
+---
+
+<div data-quote-footer>
+    {quotes.map((Quote, index) => (
+        <div data-footer-quote hidden={index !== 0}>
+            <Quote />
+        </div>
+    ))}
+</div>
+
+<script>
+    const chooseQuote = (root: Document) => {
+        const footer = root.querySelector<HTMLElement>("[data-quote-footer]")
+        if (!footer || footer.dataset.selected) return
+        const quotes = footer.querySelectorAll<HTMLElement>(
+            "[data-footer-quote]"
+        )
+        const selected = Math.floor(Math.random() * quotes.length)
+        quotes.forEach((quote, index) => {
+            quote.hidden = index !== selected
+        })
+        footer.dataset.selected = "true"
+    }
+
+    document.addEventListener("astro:before-swap", (event) => {
+        chooseQuote(event.newDocument)
+    })
+    document.addEventListener("astro:page-load", () => chooseQuote(document))
+</script>

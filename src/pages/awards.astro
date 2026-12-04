@@ -1,0 +1,28 @@
+---
+import CodeForcesIcon from "@/assets/icons/codeforces.svg"
+import AwardCard from "@/components/awards/AwardCard.astro"
+import HeaderLink from "@/components/ui/HeaderLink.astro"
+import SectionHeader from "@/components/ui/SectionHeader.astro"
+import awards from "@/data/awards.json"
+import Page from "@/layouts/Page.astro"
+---
+
+<Page title="Hadrian">
+    <div
+        class="flex flex-col-reverse items-start sm:flex-row sm:justify-between"
+    >
+        <SectionHeader
+            description="Awards and achievements from contests, events, and more. Not humblebragging because they aren't even impressive T_T"
+            >awards</SectionHeader
+        >
+        <HeaderLink
+            href="https://codeforces.com/profile/udontur"
+            label="CodeForces"
+            icon={CodeForcesIcon}
+        />
+    </div>
+
+    <div class="flex flex-col gap-6">
+        {awards.map((award, index) => <AwardCard award={award} index={index} />)}
+    </div>
+</Page>

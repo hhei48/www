@@ -1,0 +1,88 @@
+---
+import CheckIcon from "@/assets/icons/check.svg"
+import CopyIcon from "@/assets/icons/copy.svg"
+---
+
+<section
+    class="contact-card mx-auto mt-4 w-full rounded-3xl border-2 border-theme bg-card p-4"
+    aria-label="Get in touch"
+>
+    <a
+        class="block py-8 text-center font-bold tracking-tight wrap-anywhere text-theme text-4xl md:py-12 md:text-4xl lg:text-5xl xl:py-16 xl:text-6xl"
+        href="mailto:notc@hadri.ac"
+        >notc@hadri.ac</a
+    >
+    <div class="flex flex-wrap items-end justify-between gap-6">
+        <p class="pl-3 pb-2 text-sm leading-7 text-foreground/65">
+            I'll reply within 24 hours unless the grim reaper finds me first.
+        </p>
+        <div class="ml-auto flex max-w-full flex-wrap justify-end gap-2">
+            <button
+                class="group inline-flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-xl border-2 border-border transition-colors duration-200 hover:border-theme hover:bg-card-hover motion-reduce:transition-none"
+                type="button"
+                data-copy-email="notc@hadri.ac"
+                aria-label="Copy email address"
+                title="Copy email address"
+            >
+                <CopyIcon
+                    class="group-data-[copied=true]:hidden"
+                    width="20"
+                    height="20"
+                    aria-hidden="true"
+                />
+                <CheckIcon
+                    class="hidden text-theme group-data-[copied=true]:block"
+                    width="20"
+                    height="20"
+                    aria-hidden="true"
+                />
+            </button>
+        </div>
+    </div>
+    <p
+        class="copy-status sr-only text-sm text-theme [&:not(.sr-only)]:mt-4"
+        role="status"
+        aria-live="polite"
+    ></p>
+</section>
+
+<script>
+    const setupContact = () => {
+        document
+            .querySelectorAll<HTMLButtonElement>("[data-copy-email]")
+            .forEach((button) => {
+                if (button.dataset.bound) return
+                button.dataset.bound = "true"
+                button.addEventListener("click", async () => {
+                    const email = button.dataset.copyEmail
+                    const status = button
+                        .closest(".contact-card")
+                        ?.querySelector<HTMLElement>(".copy-status")
+                    if (!email || !status) return
+                    button.disabled = true
+                    try {
+                        await navigator.clipboard.writeText(email)
+                        button.dataset.copied = "true"
+                        button.setAttribute(
+                            "aria-label",
+                            "Email address copied"
+                        )
+                        button.title = "Email address copied"
+                        status.classList.add("sr-only")
+                        status.textContent =
+                            "Email address copied to clipboard."
+                    } catch {
+                        delete button.dataset.copied
+                        button.setAttribute("aria-label", "Copy email address")
+                        button.title = "Copy email address"
+                        status.classList.remove("sr-only")
+                        status.textContent =
+                            "Couldn't copy automatically. Select the email address above to copy it."
+                    } finally {
+                        button.disabled = false
+                    }
+                })
+            })
+    }
+    document.addEventListener("astro:page-load", setupContact)
+</script>

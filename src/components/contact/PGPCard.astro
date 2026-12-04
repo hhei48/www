@@ -1,0 +1,71 @@
+---
+import pgpKeyUrl from "@/assets/hadrian-pgp_public.asc?url&no-inline"
+import DownloadIcon from "@/assets/icons/download.svg"
+---
+
+<section
+    class="contact-card mx-auto mt-4 w-full rounded-3xl border-2 border-border bg-card p-4"
+    aria-label="Get in touch"
+>
+    <div
+        class="block py-8 flex flex-col items-center font-mono text-base tracking-tight wrap-anywhere"
+    >
+        <div>-----BEGIN PGP PUBLIC KEY BLOCK-----</div>
+        <div>
+            <div>
+                xjMEav1MsBYJKwYBBAHaRw8BAQdAvEelsbtkl5ocWZP8HTFxomlDftWXCni2
+            </div>
+            <div>
+                ZlBOQ1iYYfjNGkhhZHJpYW4gTGF1IDxoQGhhZHJpYW4uY2M+wsATBBMWCgCF
+            </div>
+            <div>
+                BYJq/UywAwsJBwkQ7EbqS/3k9xNFFAAAAAAAHAAgc2FsdEBub3RhdGlvbnMu
+            </div>
+            <div>
+                b3BlbnBncGpzLm9yZ9W84Zsa4leuEJVzvbIMPMxaV1Od5gO6MyvHVfmSyCjA
+            </div>
+            <div>
+                BRUKCA4MBBYAAgECGQECmwMCHgEWIQS/i9MMizuw84UFULHsRupL/eT3EwAA
+            </div>
+            <div>
+                izcA/02hrYtYHdjSdqZNye5UKQUFeTAQQQW/X6e4dCVYs3PnAQDMdK3qM9Ig
+            </div>
+            <div>
+                TPcHmW51efY/Hn2JMROnVSlqW/DhYZAGB844BGr9TLASCisGAQQBl1UBBQEB
+            </div>
+            <div>
+                B0A8H7GAYV6cq5iAXExIOKQYVVOfhsOKU3R9Czwwn1GTQwMBCAfCvgQYFgoA
+            </div>
+            <div>
+                cAWCav1MsAkQ7EbqS/3k9xNFFAAAAAAAHAAgc2FsdEBub3RhdGlvbnMub3Bl
+            </div>
+            <div>
+                bnBncGpzLm9yZ2nfpdLCv+eQI09nKzzzOBN7gJRHLEuoVZv9OFEEkfmzApsM
+            </div>
+            <div>
+                FiEEv4vTDIs7sPOFBVCx7EbqS/3k9xMAABn9AP9FhtuZx7wiE6vyXHiywDNz
+            </div>
+            <div>
+                hZQzw154ZfEeyKyWx+L0EgD7B9vwYzFABig1UiAgHBsNWo62+pgo4Pb6/AyW
+            </div>
+            <div>YL10Ugo=</div>
+            <div>I6MM</div>
+        </div>
+        <div>-----END PGP PUBLIC KEY BLOCK-----</div>
+    </div>
+    <div class="flex flex-wrap items-end justify-between gap-6">
+        <p class="pl-3 pb-2 text-sm leading-7 text-foreground/65">
+            Is it a secret? Send me an E2EE email with PGP or Proton Mail.
+        </p>
+        <a
+            class="inline-flex px-4 py-3 items-center gap-2 justify-center rounded-xl border-2 border-border transition-colors duration-200 hover:border-theme hover:bg-card-hover motion-reduce:transition-none"
+            href={pgpKeyUrl}
+            download="hadrian-pgp_public.asc"
+            aria-label="Download PGP public key"
+            title="Download PGP public key"
+        >
+            <DownloadIcon width="20" height="20" aria-hidden="true" />
+            <div>PGP Public Key</div>
+        </a>
+    </div>
+</section>

@@ -1,0 +1,19 @@
+---
+import type workData from "@/data/work.json"
+import WorkCard from "./WorkCard.astro"
+
+interface Props {
+    id: string
+    entries: typeof workData
+}
+
+const { id, entries } = Astro.props
+---
+
+<section>
+    <ul class="grid gap-4">
+        {entries.map((entry, index) => (
+            <WorkCard entry={entry} descriptionId={`job-${id}-${index}`} />
+        ))}
+    </ul>
+</section>

@@ -1,0 +1,121 @@
+---
+import type { AstroInstance } from "astro"
+import ChevronDown from "@/assets/icons/chevron-down.svg"
+import Hhei48Logo from "@/assets/icons/hhei48-outline.svg"
+import links from "@/data/sidebar.json"
+
+const icons = import.meta.glob<AstroInstance>("/src/assets/icons/*.svg", {
+    eager: true,
+})
+const normalize = (path: string) => path.replace(/\/$/, "") || "/"
+const pathname = normalize(Astro.url.pathname)
+const linkData = links.map(({ icon, ...link }) => ({
+    ...link,
+    icon: icons[`/src/assets/icons/${icon}`].default,
+    isCurrent: normalize(link.href) === pathname,
+}))
+const current = linkData.find((link) => link.isCurrent)
+const CurrentIcon = current?.icon
+
+// Cloudflare dashboard URL as deployment ID
+const dashboardUrl =
+    "https://dash.cloudflare.com/e28687ca42c3f1b20eca76a6c492a585/pages/view/hadrian-cc"
+const deployId = process.env.CF_PAGES_URL?.match(
+    /^https:\/\/([^./]+)\.[^./]+\.pages\.dev(?:[/?#]|$)/
+)?.[1]
+const buildInfo = deployId
+    ? { id: deployId.slice(0, 8), url: `${dashboardUrl}/${deployId}` }
+    : { id: "UNKNOWN", url: dashboardUrl }
+---
+
+<aside
+    class="group fixed top-2 right-(--layout-inset) left-(--layout-inset) z-20 flex max-h-[calc(100svh_-_1rem)] flex-col overflow-y-auto overscroll-contain rounded-2xl border-2 bg-card p-2 md:top-(--layout-top) md:right-auto md:max-h-[calc(100svh_-_var(--layout-top)_-_1rem)] md:w-(--sidebar-width) md:gap-10 md:rounded-3xl md:px-3 md:py-5 min-[1440px]:left-[calc(50%_-_var(--content-width)/2_-_var(--layout-gap)_-_var(--sidebar-width))] [&_svg]:shrink-0"
+    data-sidebar
+    transition:name="sidebar"
+    transition:animate="none"
+>
+    <div class="flex items-center justify-between gap-3 pl-2 md:block md:pl-0">
+        <a
+            href="/"
+            class="flex items-center gap-3 text-xl font-bold text-theme md:px-3 md:py-2"
+            aria-label="Hadrian home"
+        >
+            <Hhei48Logo width={32} height={32} fill="currentColor" />
+            <span>Hadrian</span>
+        </a>
+        <button
+            type="button"
+            class="flex min-h-10 items-center gap-2 rounded-lg border-2 border-theme/35 bg-theme/10 px-3 text-sm font-medium text-theme transition-colors duration-180 hover:bg-theme/20 motion-reduce:transition-none md:hidden"
+            aria-expanded="false"
+            aria-controls="site-nav"
+            data-nav-toggle
+        >
+            {CurrentIcon && <CurrentIcon width={20} height={20} aria-hidden="true" />}
+            <span>{current?.text ?? "Menu"}</span>
+            <ChevronDown
+                width={16}
+                height={16}
+                aria-hidden="true"
+                class="transition-transform duration-180 group-data-[open]:rotate-180 motion-reduce:transition-none"
+            />
+        </button>
+    </div>
+    <nav
+        id="site-nav"
+        aria-label="Main navigation"
+        class="invisible grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity,visibility] duration-300 ease-out group-data-[open]:visible group-data-[open]:grid-rows-[1fr] group-data-[open]:opacity-100 motion-reduce:transition-none md:visible md:block md:opacity-100"
+    >
+        <div class="min-h-0 overflow-hidden md:overflow-visible">
+            <ul class="grid grid-cols-2 gap-2 pt-2 md:flex md:flex-col md:pt-0">
+                {linkData.map((link) => (
+                    <li>
+                        <a
+                            href={link.href}
+                            class="flex min-h-12 items-center gap-3 rounded-xl border-2 border-transparent px-4 py-3 text-foreground-muted transition-colors duration-180 hover:bg-muted hover:text-foreground aria-[current=page]:border-theme/35 aria-[current=page]:bg-theme/10 aria-[current=page]:text-theme motion-reduce:transition-none md:rounded-2xl md:py-4"
+                            aria-current={link.isCurrent ? "page" : undefined}
+                        >
+                            <link.icon width={24} height={24} aria-hidden="true" />
+                            <span>{link.text}</span>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </nav>
+    <span
+        class="mt-auto hidden px-3 text-xs text-foreground/35 md:block text-center"
+    >
+        Deploy ID: <a class="underline" href={buildInfo.url}>{buildInfo.id}</a>
+        <br />
+        <a class="underline" href="https://hadrian.cc">Hadrian</a>
+        built this!
+    </span>
+</aside>
+
+<script>
+    const setOpen = (sidebar: HTMLElement, open: boolean) => {
+        sidebar.toggleAttribute("data-open", open)
+        sidebar
+            .querySelector("[data-nav-toggle]")
+            ?.setAttribute("aria-expanded", String(open))
+    }
+
+    document.addEventListener("click", (event) => {
+        const target = event.target as Element
+        const sidebar = document.querySelector<HTMLElement>("[data-sidebar]")
+        if (!sidebar) return
+        if (target.closest("[data-nav-toggle]")) {
+            setOpen(sidebar, !sidebar.hasAttribute("data-open"))
+        } else if (!sidebar.contains(target)) {
+            setOpen(sidebar, false)
+        }
+    })
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return
+        const sidebar = document.querySelector<HTMLElement>("[data-sidebar]")
+        if (!sidebar?.hasAttribute("data-open")) return
+        setOpen(sidebar, false)
+        sidebar.querySelector<HTMLElement>("[data-nav-toggle]")?.focus()
+    })
+</script>

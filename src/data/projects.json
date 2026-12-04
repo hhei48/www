@@ -1,0 +1,137 @@
+[
+    {
+        "title": "Umpire",
+        "description": "Multithreaded competitive programming TUI tool that compiles, tests, and judges, with one click. Uses C++ STL, FTXUI for TUI, and argparse for arguments. Uses CMake and Nix to manage the packaging and GitHub actions for CI.",
+        "image": "umpire.webp",
+        "source": "https://github.com/hhei48/umpire",
+        "demo": "https://raw.githubusercontent.com/hhei48/umpire/refs/heads/main/asset/demo.gif",
+        "versions": [
+            {
+                "version": "v1.0",
+                "timetracked": "9+ hrs",
+                "dates": "Jul 2024"
+            },
+            {
+                "version": "v1.1",
+                "timetracked": "3+ hrs",
+                "dates": "Nov 2024 - Dec 2024"
+            },
+            {
+                "version": "v2.0",
+                "timetracked": "16+ hrs",
+                "dates": "May 2025 - Jun 2025"
+            },
+            {
+                "version": "v2.1",
+                "timetracked": "1+ hrs",
+                "dates": "Sep 2025 - Oct 2025"
+            }
+        ],
+        "tech": ["cpp", "cmake", "nix", "gh-actions"]
+    },
+    {
+        "title": "Hadrian.CC",
+        "description": "This website. It's a personal portoflio that uses Astro and TailwindCSS for a clean codebase and fast website. A little javascript is used for interactive components. Optimized the Astro way, 95-100 on pagespeed.dev, debug bear page weight average <300KB. Uses modern UI and UX design principles.",
+        "image": "website.webp",
+        "source": "https://github.com/hhei48/website",
+        "demo": "https://hadri.ac",
+        "versions": [
+            {
+                "version": "v1",
+                "timetracked": "???",
+                "dates": "Late 2023"
+            },
+            {
+                "version": "v2",
+                "timetracked": "???",
+                "dates": "Early 2024"
+            },
+            {
+                "version": "v3",
+                "timetracked": "24+ hrs",
+                "dates": "Mid 2024 - Late 2024"
+            },
+            {
+                "version": "v4",
+                "timetracked": "19+ hrs",
+                "dates": "Jan 2025 - Mar 2025"
+            },
+            {
+                "version": "v5",
+                "timetracked": "21+ hrs",
+                "dates": "May 2025 - Jul 2025"
+            },
+            {
+                "version": "v6-beta",
+                "timetracked": "10+ hrs",
+                "dates": "May 2026 - Jun 2026"
+            },
+            {
+                "version": "v7",
+                "timetracked": "Ongoing",
+                "dates": "Oct 2026 - Present"
+            }
+        ],
+        "tech": ["astro", "html", "css", "tailwind", "bun", "react", "js"]
+    },
+    {
+        "title": "PWA Nix Desktop",
+        "description": "An intuitive Progressive Web App (PWA) Electron wrapper template that turns any website into a usable desktop application in Nix with just a URL.",
+        "image": "pwa-nix.webp",
+        "source": "https://github.com/hhei48/pwa-desktop-nix",
+        "demo": "https://github.com/hhei48/pwa-desktop-nix",
+        "versions": [
+            {
+                "version": "v1",
+                "timetracked": "4+ hrs",
+                "dates": "1 month (Dec 2025)"
+            }
+        ],
+        "tech": ["nix", "electron", "linux"]
+    },
+    {
+        "title": "Hockey Stick Selector",
+        "description": "A Go TUI tool I made for fun to find your ideal hockey stick. Uses the charm.land Go stack and Go's ecosystem like goreleaser. ",
+        "image": "hockey-stick.webp",
+        "source": "https://github.com/hhei48/hockey-stick",
+        "demo": "https://raw.githubusercontent.com/hhei48/hockey-stick/refs/heads/main/assets/demo.gif",
+        "versions": [
+            {
+                "version": "v1",
+                "timetracked": "9+ hrs",
+                "dates": "May 2026 - Jul 2026"
+            }
+        ],
+        "tech": ["go", "bubbletea"]
+    },
+    {
+        "title": "Turix",
+        "description": "My NixOS configuration, ~95% reproducibility by ricing declaratively with Nix, with the rest synced via cloud accounts. I daily drive it.",
+        "image": "turix.webp",
+        "source": "https://github.com/hhei48/turix",
+        "demo": "https://raw.githubusercontent.com/hhei48/turix/refs/heads/main/assets/img/image.png",
+        "versions": [
+            {
+                "version": "v1",
+                "timetracked": "???",
+                "dates": "Feb 2025 - Mar 2025"
+            },
+            {
+                "version": "v2",
+                "timetracked": "26+ hrs",
+                "dates": "Mar 2025 - Nov 2025"
+            },
+            {
+                "version": "v3",
+                "timetracked": "21+ hrs",
+                "dates": "Nov 2025 - Jul 2026"
+            },
+            {
+                "version": "v4",
+                "timetracked": "10+ hrs",
+                "dates": "Nov 2025 - Present"
+            }
+        ],
+        "tech": ["nix", "linux"]
+    }
+]

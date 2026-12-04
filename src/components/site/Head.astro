@@ -1,0 +1,24 @@
+---
+import { Font } from "astro:assets"
+import { ClientRouter } from "astro:transitions"
+
+const { title = "Hadrian" } = Astro.props
+---
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+    <title>{title}</title>
+    <meta name="description" content="Hadrian's personal website" />
+    <meta
+        name="keywords"
+        content="hadrian, hhei48, tech, cs, hockey, programming, coding, personal website, website"
+    />
+    <meta name="author" content="hhei48" />
+
+    <Font cssVariable="--font" preload />
+    <ClientRouter fallback="swap" />
+</head>

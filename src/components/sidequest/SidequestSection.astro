@@ -1,0 +1,19 @@
+---
+import type sidequestData from "@/data/sidequest.json"
+import SidequestCard from "./SidequestCard.astro"
+
+interface Props {
+    id: string
+    entries: typeof sidequestData
+}
+
+const { id, entries } = Astro.props
+---
+
+<section>
+    <ul class="grid gap-4">
+        {entries.map((entry, index) => (
+            <SidequestCard entry={entry} descriptionId={`job-${id}-${index}`} />
+        ))}
+    </ul>
+</section>

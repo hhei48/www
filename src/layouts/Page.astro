@@ -1,0 +1,213 @@
+---
+import Footer from "@/components/site/Footer.astro"
+import Head from "@/components/site/Head.astro"
+import Sidebar from "@/components/site/Sidebar.astro"
+import links from "@/data/sidebar.json"
+import "@/styles/global.css"
+
+interface Props {
+    title: string
+}
+
+const { title } = Astro.props
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/"
+const index = links.findIndex(
+    ({ href }) => (href.replace(/\/$/, "") || "/") === pathname
+)
+const next = index >= 0 ? links[index + 1] : undefined
+const prev = index > 0 ? links[index - 1] : undefined
+const pageAnimation = {
+    old: {
+        name: "page-exit",
+        duration: "300ms",
+        easing: "linear",
+        fillMode: "both" as const,
+    },
+    new: {
+        name: "page-enter",
+        duration: "300ms",
+        easing: "linear",
+        fillMode: "both" as const,
+    },
+}
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+    <Head title={title} />
+    <body transition:animate="none">
+        <a
+            href="#main-content"
+            class="fixed top-4 left-[max(1rem,calc(50%_-_var(--content-width)/2))] z-50 -translate-y-[200%] rounded-xl bg-card px-4 py-3 focus:translate-y-0"
+            >Skip to content</a
+        >
+        <Sidebar />
+        <div
+            class="relative z-1 mr-(--layout-inset) ml-[calc(var(--sidebar-width)_+_var(--layout-gap)_+_var(--layout-inset))] flex min-h-svh w-[min(var(--content-width),calc(100%_-_var(--sidebar-width)_-_var(--layout-gap)_-_var(--layout-inset)*2))] flex-col pt-(--layout-top) min-[1440px]:mx-auto min-[1440px]:w-(--content-width)"
+            transition:name="page"
+            transition:animate={{ forwards: pageAnimation, backwards: pageAnimation }}
+        >
+            <main
+                id="main-content"
+                class="mx-auto w-full flex-1 px-3 pt-5 pb-8 md:px-5 md:pb-16 xl:pb-20"
+                tabindex="-1"
+            >
+                <slot />
+            </main>
+            <footer
+                class="mx-3 mt-8 flex flex-col gap-6 border-t py-10 text-sm md:mx-5"
+            >
+                <Footer />
+            </footer>
+        </div>
+        <div
+            class="pointer-events-none fixed inset-x-0 bottom-4 z-30 flex justify-center px-4 opacity-0 transition-opacity duration-180 data-[active]:opacity-100 motion-reduce:transition-none"
+            data-next-page
+            data-next-href={next?.href}
+            data-next-text={next?.text}
+            data-prev-href={prev?.href}
+            data-prev-text={prev?.text}
+            aria-hidden="true"
+        >
+            <div
+                class="relative overflow-hidden rounded-full border-2 border-border bg-card px-5 py-3 text-sm"
+            >
+                <span data-next-label></span>
+                <span
+                    class="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-(--progress,0) bg-theme"
+                    data-next-progress
+                ></span>
+            </div>
+        </div>
+    </body>
+</html>
+
+<script>
+    import { navigate } from "astro:transitions/client"
+
+    type Direction = "next" | "prev"
+
+    const WHEEL_THRESHOLD = 1200
+    const TOUCH_THRESHOLD = 160
+    const RESET_MS = 900
+
+    let wheelTotal = 0
+    let wheelTimer: number | undefined
+    let touchStart: { y: number; prev: boolean; next: boolean } | null = null
+    let navigating = false
+
+    const indicator = () =>
+        document.querySelector<HTMLElement>("[data-next-page]")
+    const target = (dir: Direction) => {
+        const data = indicator()?.dataset
+        return { href: data?.[`${dir}Href`], text: data?.[`${dir}Text`] }
+    }
+    const atEdge = (dir: Direction) =>
+        dir === "prev"
+            ? window.scrollY <= 0
+            : window.scrollY + window.innerHeight >=
+              document.documentElement.scrollHeight - 2
+    const show = (progress: number, dir?: Direction) => {
+        const el = indicator()
+        if (!el) return
+        const label = el.querySelector("[data-next-label]")
+        if (dir && label) {
+            const text = target(dir).text
+            label.textContent =
+                dir === "next" ? `Next: ${text}` : `Previous: ${text}`
+        }
+        el.toggleAttribute("data-active", progress > 0)
+        el.style.setProperty("--progress", String(Math.min(progress, 1)))
+    }
+    const go = (dir: Direction) => {
+        const { href } = target(dir)
+        if (!href || navigating) return
+        navigating = true
+        show(0)
+        navigate(href)
+    }
+    const blocked = (el: EventTarget | null) =>
+        !!(el as Element | null)?.closest?.(
+            "dialog, [role=dialog], textarea, [data-sidebar]"
+        )
+    const touchGesture = (clientY: number) => {
+        if (!touchStart) return null
+        const delta = touchStart.y - clientY
+        const dir: Direction = delta > 0 ? "next" : "prev"
+        if (!touchStart[dir] || !target(dir).href) return null
+        return { dir, progress: Math.abs(delta) / TOUCH_THRESHOLD }
+    }
+
+    window.addEventListener(
+        "scroll",
+        () => {
+            wheelTotal = 0
+            show(0)
+        },
+        { passive: true }
+    )
+
+    window.addEventListener(
+        "wheel",
+        (event) => {
+            if (event.ctrlKey || blocked(event.target)) return
+            const dir: Direction = event.deltaY > 0 ? "next" : "prev"
+            if (!atEdge(dir) || !target(dir).href) {
+                wheelTotal = 0
+                show(0)
+                return
+            }
+            wheelTotal += Math.abs(event.deltaY)
+            show(wheelTotal / WHEEL_THRESHOLD, dir)
+            clearTimeout(wheelTimer)
+            wheelTimer = window.setTimeout(() => {
+                wheelTotal = 0
+                show(0)
+            }, RESET_MS)
+            if (wheelTotal >= WHEEL_THRESHOLD) go(dir)
+        },
+        { passive: true }
+    )
+
+    window.addEventListener(
+        "touchstart",
+        (event) => {
+            touchStart =
+                !blocked(event.target) && event.touches.length === 1
+                    ? {
+                          y: event.touches[0].clientY,
+                          prev: atEdge("prev"),
+                          next: atEdge("next"),
+                      }
+                    : null
+        },
+        { passive: true }
+    )
+
+    window.addEventListener(
+        "touchmove",
+        (event) => {
+            const gesture = touchGesture(event.touches[0].clientY)
+            if (gesture) show(gesture.progress, gesture.dir)
+            else show(0)
+        },
+        { passive: true }
+    )
+
+    window.addEventListener(
+        "touchend",
+        (event) => {
+            const gesture = touchGesture(event.changedTouches[0].clientY)
+            touchStart = null
+            if (gesture && gesture.progress >= 1) go(gesture.dir)
+            else show(0)
+        },
+        { passive: true }
+    )
+
+    document.addEventListener("astro:after-swap", () => {
+        navigating = false
+        wheelTotal = 0
+        touchStart = null
+    })
+</script>

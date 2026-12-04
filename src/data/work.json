@@ -1,0 +1,90 @@
+[
+    {
+        "title": "IT Intern",
+        "companyName": "Chong Lap (H.K.)",
+        "companyType": "Medical distributor",
+        "companyLogo": "chong_lap.webp",
+        "jobItems": [
+            "Collaborated with the IT team on pre-production testing of the ERP system",
+            "Automated key company workflows to boost efficiency",
+            "Identified the ERP's limitations and creating effective workarounds",
+            "Maintained positive working attitude by being dedicated, reliable, and organized",
+            "Collaborated with other teams to optimize existing workflows",
+            "Learnt about and worked with the ERP system from scratch",
+            "Cleaned company data with Python and Excel",
+            "Experimented with the Microsoft Copilot suite for AI adpotion",
+            "Tech stack (Miscrosoft): Business Central, Power Automate, AI, 365 Office, Excel",
+            "Tech stack (Non-Microsoft): Shopify, Python, WooCommerce, Notion"
+        ],
+        "workMode": "Onsite",
+        "jobType": "Intern",
+        "date": "Jul 2025 - Aug 2025",
+        "time": "1.5 months"
+    },
+    {
+        "title": "Student Intern",
+        "companyName": "CTF Life Insurance",
+        "companyType": "Insurance company",
+        "companyLogo": "ctf_life.webp",
+        "jobItems": [
+            "Designed a game for their loyalty program using Figma prototype",
+            "Made a staff event and customer event proposal using Figma slides",
+            "Designed Q3 reward program advertising materials using Figma",
+            "Learnt about the finance and insurance industry, and some company operations",
+            "Designed the CMC award slides and Kai Tak MTR staircase advertisment",
+            "Attended internal events like advertisment shooting and ACM"
+        ],
+        "workMode": "Onsite",
+        "jobType": "Student intern",
+        "date": "Jul 2026 - Jul 2026",
+        "time": "1 month"
+    },
+    {
+        "title": "IT Part Time",
+        "companyName": "Chong Lap (H.K.)",
+        "companyType": "Medical distributor",
+        "companyLogo": "chong_lap.webp",
+        "jobItems": [
+            "Cleaned and migrated old ERP data to Business Central",
+            "Maintained and fixed power automate automation workflows",
+            "Tech stack: Python, Excel, Business Central, Power Automate"
+        ],
+        "workMode": "Remote",
+        "jobType": "Part time",
+        "date": "Sep 2025 - Jan 2026",
+        "time": "5 months"
+    },
+    {
+        "title": "IT Student Intern",
+        "companyName": "Chong Lap (H.K.)",
+        "companyType": "Medical distributor",
+        "companyLogo": "chong_lap.webp",
+        "jobItems": [
+            "Developed the company's website using WordPress",
+            "Collaborated with the IT team and the design team to develop the website",
+            "Created effective workarounds for technical limitations",
+            "Adapted and improved the website according to different department's needs",
+            "Tech stack: WordPress, Figma"
+        ],
+        "workMode": "Remote",
+        "jobType": "Student intern",
+        "date": "Feb 2025 - Mar 2025",
+        "time": "2 months"
+    },
+    {
+        "title": "Web Developer",
+        "companyName": "Elevate Educate",
+        "companyType": "Education",
+        "companyLogo": "elevate.webp",
+        "jobItems": [
+            "Revamped website functionality according to the requirements",
+            "Adapted website design to modern design principles",
+            "Collaborated and tracked requirements and progress effectively",
+            "Tech stack: SquareSpace, Figma"
+        ],
+        "workMode": "Remote",
+        "jobType": "Helper",
+        "date": "Dec 2024 - Jan 2025",
+        "time": "2 months"
+    }
+]

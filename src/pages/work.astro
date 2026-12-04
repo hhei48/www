@@ -1,0 +1,28 @@
+---
+import ResumeIcon from "@/assets/icons/resume.svg"
+import HeaderLink from "@/components/ui/HeaderLink.astro"
+import SectionHeader from "@/components/ui/SectionHeader.astro"
+import WorkSection from "@/components/work/WorkSection.astro"
+import workData from "@/data/work.json"
+import Page from "@/layouts/Page.astro"
+---
+
+<Page title="Hadrian">
+    <div
+        class="flex flex-col-reverse items-start sm:flex-row sm:justify-between"
+    >
+        <SectionHeader
+            description="Employment for gaining work experiences, and let's be honest, for increasing a universally captivating number that keeps my mitochondrias up and running."
+            >work</SectionHeader
+        >
+        <HeaderLink
+            href="https://raw.githubusercontent.com/hhei48/rcv/refs/heads/main/resume/Hadrian's%20Resume.pdf"
+            label="Résumé"
+            icon={ResumeIcon}
+        />
+    </div>
+
+    <div class="mx-auto w-full max-w-2xl">
+        <WorkSection id="work" entries={workData} />
+    </div>
+</Page>

@@ -1,0 +1,47 @@
+[
+    {
+        "href": "/",
+        "text": "/hei",
+        "icon": "home.svg"
+    },
+    {
+        "href": "/about/",
+        "text": "/about",
+        "icon": "about.svg"
+    },
+    {
+        "href": "/work/",
+        "text": "/work",
+        "icon": "suitcase.svg"
+    },
+    {
+        "href": "/projects/",
+        "text": "/projects",
+        "icon": "hammer.svg"
+    },
+    {
+        "href": "/sidequest/",
+        "text": "/sidequest",
+        "icon": "sidequest.svg"
+    },
+    {
+        "href": "/awards/",
+        "text": "/awards",
+        "icon": "trophy.svg"
+    },
+    {
+        "href": "/education/",
+        "text": "/education",
+        "icon": "education.svg"
+    },
+    {
+        "href": "/contact/",
+        "text": "/contact",
+        "icon": "email-sidebar.svg"
+    },
+    {
+        "href": "/links/",
+        "text": "/links",
+        "icon": "external-link.svg"
+    }
+]

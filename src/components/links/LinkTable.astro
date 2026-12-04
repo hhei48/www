@@ -1,0 +1,127 @@
+---
+import type { AstroInstance } from "astro"
+import CheckIcon from "@/assets/icons/check.svg"
+import CopyIcon from "@/assets/icons/copy.svg"
+import ExternalLinkIcon from "@/assets/icons/external-link.svg"
+import links from "@/data/links.json"
+
+const icons = import.meta.glob<AstroInstance>("/src/assets/icons/*.svg", {
+    eager: true,
+})
+const rows = Object.values(links).map(({ icon, ...link }) => ({
+    ...link,
+    icon: icons[`/src/assets/icons/${icon}`].default,
+}))
+---
+
+<section class="links-table mx-auto mt-4 w-full overflow-x-auto">
+    <table class="w-full table-fixed border-collapse text-left">
+        <caption class="sr-only">
+            Links and usernames
+        </caption>
+        <thead>
+            <tr class="text-xs tracking-wider text-foreground/40 uppercase">
+                <th scope="col" class="w-2/5 py-3 pr-3 font-medium">Service</th>
+                <th scope="col" class="py-3 font-medium">Link</th>
+            </tr>
+        </thead>
+        <tbody>
+            {rows.map(({ service, username, href, icon: Icon }) => (
+                    <tr class="border-t border-border/60">
+                        <th scope="row" class="py-1 pr-3 font-medium">
+                            <span class="inline-flex min-h-12 items-center gap-3">
+                                <Icon
+                                    width={20}
+                                    height={20}
+                                    fill="currentColor"
+                                    class="text-foreground/80"
+                                    aria-hidden="true"
+                                />
+                                <span>{service}</span>
+                            </span>
+                        </th>
+                        <td class="py-1 text-foreground/70">
+                            {href ? (
+                                <a
+                                    class="group inline-flex min-h-12 max-w-full items-center gap-2 wrap-anywhere transition-colors duration-200 hover:text-theme focus-visible:text-theme motion-reduce:transition-none"
+                                    href={href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    title={`Visit ${service}`}
+                                >
+                                    <span class="underline decoration-transparent underline-offset-4 transition-colors duration-200 group-hover:decoration-theme">
+                                        {username}
+                                    </span>
+                                    <ExternalLinkIcon
+                                        class="shrink-0 text-foreground/40 transition-colors duration-200 group-hover:text-theme motion-reduce:transition-none"
+                                        width={16}
+                                        height={16}
+                                        aria-hidden="true"
+                                    />
+                                </a>
+                            ) : (
+                                <button
+                                    class="group inline-flex min-h-12 max-w-full cursor-pointer items-center gap-2 text-left wrap-anywhere transition-colors duration-200 hover:text-theme focus-visible:text-theme motion-reduce:transition-none"
+                                    type="button"
+                                    data-copy-username={username}
+                                    aria-label={`Copy ${service} username`}
+                                    title={`Copy ${service} username`}
+                                >
+                                    <span class="underline decoration-transparent underline-offset-4 transition-colors duration-200 group-hover:decoration-theme">
+                                        {username}
+                                    </span>
+                                    <CopyIcon
+                                        class="shrink-0 text-foreground/40 transition-colors duration-200 group-hover:text-theme group-data-[copied=true]:hidden motion-reduce:transition-none"
+                                        width={16}
+                                        height={16}
+                                        aria-hidden="true"
+                                    />
+                                    <CheckIcon
+                                        class="hidden shrink-0 text-theme group-data-[copied=true]:block"
+                                        width={16}
+                                        height={16}
+                                        aria-hidden="true"
+                                    />
+                                </button>
+                            )}
+                        </td>
+                    </tr>
+                ))}
+        </tbody>
+    </table>
+    <p
+        class="copy-status sr-only text-sm text-theme"
+        role="status"
+        aria-live="polite"
+    ></p>
+</section>
+
+<script>
+    const setupLinkCopy = () => {
+        document
+            .querySelectorAll<HTMLButtonElement>("[data-copy-username]")
+            .forEach((button) => {
+                if (button.dataset.bound) return
+                button.dataset.bound = "true"
+                button.addEventListener("click", async () => {
+                    const username = button.dataset.copyUsername
+                    const status = button
+                        .closest(".links-table")
+                        ?.querySelector<HTMLElement>(".copy-status")
+                    if (!username || !status) return
+                    button.disabled = true
+                    try {
+                        await navigator.clipboard.writeText(username)
+                        button.dataset.copied = "true"
+                        status.textContent = `${username} copied to clipboard.`
+                    } catch {
+                        delete button.dataset.copied
+                        status.textContent = `Couldn't copy automatically. Select ${username} to copy it.`
+                    } finally {
+                        button.disabled = false
+                    }
+                })
+            })
+    }
+    document.addEventListener("astro:page-load", setupLinkCopy)
+</script>

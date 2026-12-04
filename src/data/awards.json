@@ -1,0 +1,40 @@
+[
+    {
+        "achievement": "Silver Prize, Finalist",
+        "title": "Hong Kong Secondary School Coding Competition 2025",
+        "institution": "City University of Hong Kong",
+        "ranking": "Final: 21 / 92, Heat: 53 / 464",
+        "date": "Jul 2025",
+        "image": "hksscc-2025.webp"
+    },
+    {
+        "achievement": "Top 5%",
+        "title": "LeetCode Weekly Contest 464",
+        "institution": "LeetCode",
+        "ranking": "Ranking: 1758 / 35629",
+        "date": "Aug 2025",
+        "image": "leetcode-contest.webp"
+    },
+    {
+        "achievement": "Top 9%, Distinction",
+        "title": "Canadian Senior Mathematics Contest",
+        "institution": "University of Waterloo",
+        "ranking": "Rainking: 1378 / 15153",
+        "date": "Nov 2025",
+        "image": "csmc.webp"
+    },
+    {
+        "achievement": "Distinction",
+        "title": "Canadian Senior Computing Contest",
+        "institution": "University of Waterloo",
+        "date": "Feb 2026",
+        "image": "ccc.webp"
+    },
+    {
+        "achievement": "Fr. McGaley Memorial Award",
+        "title": "Excellence in Community Service Award",
+        "institution": "Wah Yan College, Hong Kong",
+        "date": "Nov 2022",
+        "image": "no-photos.webp"
+    }
+]
