@@ -59,6 +59,12 @@
         "href": "https://steamcommunity.com/id/hhei48",
         "icon": "steam.svg"
     },
+    "monkeytype": {
+        "service": "MonkeyType",
+        "username": "hhei48",
+        "href": "https://monkeytype.com/profile/hhei48",
+        "icon": "monkeytype.svg"
+    },
     "resume": {
         "service": "Résumé",
         "username": "Open",
