@@ -26,11 +26,11 @@ if (interest.image && !image)
     aria-label={`${position} of ${total}: ${interest.title}`}
 >
     <div
-        class="relative aspect-video w-full overflow-clip sm:aspect-square rounded-2xl border-2 border-border bg-card transition-colors duration-200 group-hover/interest:border-theme motion-reduce:transition-none"
+        class="relative h-full w-full self-stretch overflow-hidden  sm:aspect-square rounded-2xl border-2 border-border bg-card transition-colors duration-200 group-hover/interest:border-theme motion-reduce:transition-none"
         aria-hidden="true"
     >
         {image && (
-            <Image class="mx-auto aspect-square h-full w-auto object-cover sm:w-full" src={image} alt="" width={384} height={384} widths={[192, 384, 768]} sizes="(min-width: 640px) 192px, 100vw" format="webp" loading="lazy" decoding="async" />
+            <Image class="mx-auto size-full object-cover sm:w-full" src={image} alt="" width={384} height={384} widths={[192, 384, 768]} sizes="(min-width: 640px) 192px, 100vw" format="webp" loading="lazy" decoding="async" />
         )}
     </div>
     <div class="min-w-0">
