@@ -5,7 +5,7 @@ import { defineConfig, fontProviders } from "astro/config"
 
 // https://astro.build/config
 export default defineConfig({
-    site: "https://hadrian.cc",
+    site: "https://hadri.ac",
     prefetch: { prefetchAll: true, defaultStrategy: "load" },
     vite: { plugins: [tailwindcss()] },
     fonts: [

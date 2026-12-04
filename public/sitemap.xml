@@ -1,47 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-        <loc>https://hadrian.cc/</loc>
+        <loc>https://hadri.ac/</loc>
         <changefreq>monthly</changefreq>
         <priority>1.0</priority>
     </url>
     <url>
-        <loc>https://hadrian.cc/about/</loc>
+        <loc>https://hadri.ac/about/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://hadrian.cc/work/</loc>
+        <loc>https://hadri.ac/work/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://hadrian.cc/projects/</loc>
+        <loc>https://hadri.ac/projects/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://hadrian.cc/sidequest/</loc>
+        <loc>https://hadri.ac/sidequest/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://hadrian.cc/awards/</loc>
+        <loc>https://hadri.ac/awards/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://hadrian.cc/education/</loc>
+        <loc>https://hadri.ac/education/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://hadrian.cc/contact/</loc>
+        <loc>https://hadri.ac/contact/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://hadrian.cc/links/</loc>
+        <loc>https://hadri.ac/links/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>

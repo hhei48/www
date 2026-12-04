@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hadrian.cc/sitemap.xml
+Sitemap: https://hadri.ac/sitemap.xml
