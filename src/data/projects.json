@@ -106,7 +106,7 @@
     },
     {
         "title": "Turix",
-        "description": "My NixOS configuration, ~95% reproducibility by ricing declaratively with Nix, with the rest synced via cloud accounts. I daily drive it.",
+        "description": "The NixOS configuration I daily drive. ~95% reproducibility by ricing declaratively with Nix, with the rest synced via cloud accounts.",
         "image": "turix.webp",
         "source": "https://github.com/hhei48/turix",
         "demo": "https://raw.githubusercontent.com/hhei48/turix/refs/heads/main/assets/img/image.png",
@@ -128,7 +128,7 @@
             },
             {
                 "version": "v4",
-                "timetracked": "10+ hrs",
+                "timetracked": "Ongoing",
                 "dates": "Nov 2025 - Present"
             }
         ],
