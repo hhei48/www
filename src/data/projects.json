@@ -33,7 +33,7 @@
         "title": "hadri.ac",
         "description": "This website. It's a personal portoflio that uses Astro and TailwindCSS for a clean codebase and fast website. A little javascript is used for interactive components. Optimized the Astro way, 95-100 on pagespeed.dev, debug bear page weight average <300KB. Uses modern UI and UX design principles.",
         "image": "website.webp",
-        "source": "https://github.com/hhei48/website",
+        "source": "https://github.com/hhei48/www",
         "demo": "https://hadri.ac",
         "versions": [
             {
