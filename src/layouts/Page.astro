@@ -92,6 +92,7 @@ const pageAnimation = {
     const RESET_MS = 900
 
     let wheelTotal = 0
+    let wheelDirection: Direction | null = null
     let wheelTimer: number | undefined
     let touchStart: { y: number; prev: boolean; next: boolean } | null = null
     let navigating = false
@@ -142,6 +143,7 @@ const pageAnimation = {
         "scroll",
         () => {
             wheelTotal = 0
+            wheelDirection = null
             show(0)
         },
         { passive: true }
@@ -150,18 +152,25 @@ const pageAnimation = {
     window.addEventListener(
         "wheel",
         (event) => {
-            if (event.ctrlKey || blocked(event.target)) return
+            if (event.ctrlKey || event.deltaY === 0 || blocked(event.target))
+                return
             const dir: Direction = event.deltaY > 0 ? "next" : "prev"
             if (!atEdge(dir) || !target(dir).href) {
                 wheelTotal = 0
+                wheelDirection = null
                 show(0)
                 return
+            }
+            if (wheelDirection !== dir) {
+                wheelTotal = 0
+                wheelDirection = dir
             }
             wheelTotal += Math.abs(event.deltaY)
             show(wheelTotal / WHEEL_THRESHOLD, dir)
             clearTimeout(wheelTimer)
             wheelTimer = window.setTimeout(() => {
                 wheelTotal = 0
+                wheelDirection = null
                 show(0)
             }, RESET_MS)
             if (wheelTotal >= WHEEL_THRESHOLD) go(dir)
@@ -206,8 +215,10 @@ const pageAnimation = {
     )
 
     document.addEventListener("astro:after-swap", () => {
+        clearTimeout(wheelTimer)
         navigating = false
         wheelTotal = 0
+        wheelDirection = null
         touchStart = null
     })
 </script>
