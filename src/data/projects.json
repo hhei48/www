@@ -31,7 +31,7 @@
     },
     {
         "title": "hadri.ac",
-        "description": "This website. It's a personal portoflio that uses Astro and TailwindCSS for a clean codebase and fast website. A little javascript is used for interactive components. Optimized the Astro way, 95-100 on pagespeed.dev, debug bear page weight average <300KB. Uses modern UI and UX design principles.",
+        "description": "This website. It's a personal portfolio that uses Astro and TailwindCSS for a clean codebase and fast website. A little JavaScript is used for interactive components. Optimized the Astro way, 95-100 on pagespeed.dev, DebugBear page weight average <300KB. Uses modern UI and UX design principles.",
         "image": "website.webp",
         "source": "https://github.com/hhei48/www",
         "demo": "https://hadri.ac",
@@ -68,18 +68,18 @@
             },
             {
                 "version": "v7",
-                "timetracked": "Ongoing",
-                "dates": "Oct 2026 - Present"
+                "timetracked": "23+ hrs",
+                "dates": "Oct 2026 - Dec 2026"
             }
         ],
-        "tech": ["astro", "html", "css", "tailwind", "bun", "react", "js"]
+        "tech": ["astro", "html", "css", "tailwind", "bun", "js"]
     },
     {
         "title": "PWA Nix Desktop",
         "description": "An intuitive Progressive Web App (PWA) Electron wrapper template that turns any website into a usable desktop application in Nix with just a URL.",
         "image": "pwa-nix.webp",
         "source": "https://github.com/hhei48/pwa-desktop-nix",
-        "demo": "https://github.com/hhei48/pwa-desktop-nix",
+        "demo": null,
         "versions": [
             {
                 "version": "v1",
@@ -129,7 +129,7 @@
             {
                 "version": "v4",
                 "timetracked": "Ongoing",
-                "dates": "Nov 2025 - Present"
+                "dates": "Jul 2026 - Present"
             }
         ],
         "tech": ["nix", "linux"]
