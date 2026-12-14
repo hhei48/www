@@ -46,7 +46,7 @@ const icons = import.meta.glob<AstroInstance>("/src/assets/icons/*.svg", {
             >
                 {project.title}
             </h2>
-            <div>
+            <div class="flex flex-wrap gap-2">
                 <a
                     class="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl border-2 border-border text-foreground/50 hover:text-foreground text-sm transition-colors duration-200 hover:border-theme bg-card px-4 hover:bg-card-hover motion-reduce:transition-none"
                     href={project.source}
@@ -57,16 +57,18 @@ const icons = import.meta.glob<AstroInstance>("/src/assets/icons/*.svg", {
                     Source code
                     <SourceIcon width={16} height={16} aria-hidden="true" />
                 </a>
-                <a
-                    class="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl border-2 border-border text-foreground/50 hover:text-foreground text-sm transition-colors duration-200 hover:border-theme bg-card px-4 hover:bg-card-hover motion-reduce:transition-none"
-                    href={project.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={project.title + " demo"}
-                >
-                    Demo
-                    <DemoIcon width={16} height={16} aria-hidden="true" />
-                </a>
+                {project.demo && project.demo !== project.source && (
+                    <a
+                        class="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl border-2 border-border text-foreground/50 hover:text-foreground text-sm transition-colors duration-200 hover:border-theme bg-card px-4 hover:bg-card-hover motion-reduce:transition-none"
+                        href={project.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={project.title + " demo"}
+                    >
+                        Demo
+                        <DemoIcon width={16} height={16} aria-hidden="true" />
+                    </a>
+                )}
             </div>
         </div>
         <p class="mt-4 text-base leading-7 text-foreground/60">
