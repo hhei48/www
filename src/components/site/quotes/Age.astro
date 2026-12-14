@@ -1,10 +1,20 @@
 <div>
     <div class="text-center text-foreground/50">
-        Have been on the Earth for
-        <span class="tabular-nums">
+        I've been on Earth for
+        <span class="tabular-nums" data-age>
             <!-- No, this is not my exact birthday, but I'm around this age -->
             {((Date.now() - 1246000000000) / 31557600000).toFixed(1)}
         </span>
-        years, it's a little too fast!
+        years. It's a little too fast!
     </div>
 </div>
+
+<script>
+    const updateAge = () => {
+        const age = ((Date.now() - 1246000000000) / 31557600000).toFixed(1)
+        document.querySelectorAll<HTMLElement>("[data-age]").forEach((el) => {
+            el.textContent = age
+        })
+    }
+    document.addEventListener("astro:page-load", updateAge)
+</script>
