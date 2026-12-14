@@ -14,7 +14,7 @@ import BlurText from "@/components/ui/BlurText.astro"
             class="-translate-x-2 group-data-[wrapped]/hero:translate-x-0 max-[821px]:translate-x-0"
         >
             <BlurText
-                class="text-5xl max-[821px]:justify-center leading-none font-bold text-theme font-heading sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl"
+                class="text-5xl max-[821px]:justify-center leading-none font-bold text-theme sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl"
                 text="Hadrian"
             />
         </h1>
@@ -38,3 +38,29 @@ import BlurText from "@/components/ui/BlurText.astro"
         decoding="async"
     />
 </div>
+
+<script>
+    const setupHeroWrap = () => {
+        const hero = document.querySelector<HTMLElement>("[data-hero]")
+        const group = hero?.closest<HTMLElement>(".group\\/hero")
+        if (!hero || !group || hero.dataset.bound) return
+        hero.dataset.bound = "true"
+
+        const update = () => {
+            const text = hero.children[0] as HTMLElement | undefined
+            const img = hero.children[1] as HTMLElement | undefined
+            if (!text || !img) return
+            const gap = Number.parseFloat(getComputedStyle(hero).columnGap) || 0
+            const wrapped =
+                window.innerWidth <= 1100 &&
+                text.offsetWidth + gap + img.offsetWidth > hero.clientWidth
+            group.toggleAttribute("data-wrapped", wrapped)
+        }
+
+        const ro = new ResizeObserver(update)
+        ro.observe(hero)
+        update()
+    }
+
+    document.addEventListener("astro:page-load", setupHeroWrap)
+</script>
