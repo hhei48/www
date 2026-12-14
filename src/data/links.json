@@ -49,7 +49,7 @@
     },
     "osu": {
         "service": "Osu Mania",
-        "username": "udonturosu",
+        "username": "hhei48",
         "href": "https://osu.ppy.sh/users/37936355",
         "icon": "osu.svg"
     },
@@ -68,7 +68,7 @@
     "resume": {
         "service": "Résumé",
         "username": "Open",
-        "href": "https://raw.githubusercontent.com/hhei48/rcv/refs/heads/main/resume/Hadrian's%20Resume.pdf",
+        "href": "https://raw.githubusercontent.com/hhei48/rcv/refs/heads/main/Hadrian's%20Resume.pdf",
         "icon": "resume.svg"
     }
 }
