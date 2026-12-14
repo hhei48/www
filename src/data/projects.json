@@ -72,22 +72,7 @@
                 "dates": "Oct 2026 - Dec 2026"
             }
         ],
-        "tech": ["astro", "html", "css", "tailwind", "bun", "js"]
-    },
-    {
-        "title": "PWA Nix Desktop",
-        "description": "An intuitive Progressive Web App (PWA) Electron wrapper template that turns any website into a usable desktop application in Nix with just a URL.",
-        "image": "pwa-nix.webp",
-        "source": "https://github.com/hhei48/pwa-desktop-nix",
-        "demo": null,
-        "versions": [
-            {
-                "version": "v1",
-                "timetracked": "4+ hrs",
-                "dates": "1 month (Dec 2025)"
-            }
-        ],
-        "tech": ["nix", "electron", "linux"]
+        "tech": ["astro", "html", "css", "tailwind", "bun", "js", "react", "vite"]
     },
     {
         "title": "Hockey Stick Selector",
@@ -105,11 +90,26 @@
         "tech": ["go", "bubbletea"]
     },
     {
+        "title": "PWA Nix Desktop",
+        "description": "An intuitive Progressive Web App (PWA) Electron wrapper template that turns any website into a usable desktop application in Nix with just a URL.",
+        "image": null,
+        "source": "https://github.com/hhei48/pwa-desktop-nix",
+        "demo": null,
+        "versions": [
+            {
+                "version": "v1",
+                "timetracked": "4+ hrs",
+                "dates": "1 month (Dec 2025)"
+            }
+        ],
+        "tech": ["nix", "electron", "linux"]
+    },
+    {
         "title": "Turix",
         "description": "The NixOS configuration I daily drive. ~95% reproducibility by ricing declaratively with Nix, with the rest synced via cloud accounts.",
-        "image": "turix.webp",
+        "image": null,
         "source": "https://github.com/hhei48/turix",
-        "demo": "https://raw.githubusercontent.com/hhei48/turix/refs/heads/main/assets/img/image.png",
+        "demo": null,
         "versions": [
             {
                 "version": "v1",

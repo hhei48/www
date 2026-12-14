@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets"
 import type { AstroInstance, ImageMetadata } from "astro"
+import ChevronDownIcon from "@/assets/icons/chevron-down.svg"
 import DemoIcon from "@/assets/icons/demo.svg"
 import SourceIcon from "@/assets/icons/source.svg"
 import type projects from "@/data/projects.json"
@@ -21,25 +22,45 @@ const image = images["/src/assets/images/" + project.image]?.default
 const icons = import.meta.glob<AstroInstance>("/src/assets/icons/*.svg", {
     eager: true,
 })
+
+let totalHours = 0
+let hasNumericHours = false
+let hasApproxHours = false
+
+for (const release of project.versions) {
+    const match = release.timetracked.match(/^(\d+(?:\.\d+)?)\s*(\+)?/)
+    if (match) {
+        totalHours += Number(match[1])
+        hasNumericHours = true
+        if (match[2]) hasApproxHours = true
+    } else {
+        hasApproxHours = true
+    }
+}
+
+const totalTime = hasNumericHours
+    ? `${totalHours}${hasApproxHours ? "+" : ""} hrs`
+    : "???"
+const detailsId = `project-details-${index}`
 ---
 
 <article
     class="rounded-3xl transition-colors duration-200 border-2 border-border hover:border-theme motion-reduce:transition-none bg-card"
 >
-    <Image
+    {image && (<Image
         src={image}
         alt={project.title + " preview"}
         width={image.width}
         height={image.height}
         widths={[384, 768, 1280]}
         sizes="(min-width: 1440px) 848px, (min-width: 768px) calc(100vw - 400px), calc(100vw - 104px)"
-        class="aspect-video w-full object-cover rounded-t-3xl"
+        class="aspect-video w-full object-cover rounded-t-3xl  border-b-2 border-t-border"
         format="webp"
         loading={index === 0 ? "eager" : "lazy"}
         fetchpriority={index === 0 ? "high" : "auto"}
         decoding="async"
-    />
-    <div class="p-6 border-t-2 border-t-border">
+    />)}
+    <div class="p-6" data-project-details-group>
         <div class="flex flex-wrap items-start justify-between gap-4">
             <h2
                 class="text-3xl font-bold underline decoration-theme decoration-wavy wrap-anywhere"
@@ -74,7 +95,7 @@ const icons = import.meta.glob<AstroInstance>("/src/assets/icons/*.svg", {
         <p class="mt-4 text-base leading-7 text-foreground/60">
             {project.description}
         </p>
-        <div class="mt-4 flex flex-wrap items-end justify-between gap-4">
+        <div class="mt-6 flex flex-wrap items-end justify-between gap-4">
             <ul
                 class="flex flex-wrap items-center gap-4"
                 aria-label="Technologies used"
@@ -94,33 +115,128 @@ const icons = import.meta.glob<AstroInstance>("/src/assets/icons/*.svg", {
                     )
                 })}
             </ul>
-            <table
-                class="w-full text-sm text-foreground/60 sm:w-auto"
-                data-project-versions
-            >
-                <thead>
-                    <tr class="text-left text-xs text-foreground/45">
-                        <th class="pb-1 pr-4 font-medium" scope="col">
-                            Version
-                        </th>
-                        <th class="pb-1 pr-4 font-medium" scope="col">
-                            Time Tracked
-                        </th>
-                        <th class="pb-1 text-right font-medium" scope="col">
-                            Dates
-                        </th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {project.versions.map((release) => (
-                        <tr>
-                            <td class="py-1 pr-4 whitespace-nowrap tabular-nums ">{release.version}</td>
-                            <td class="py-1 pr-4 tabular-nums whitespace-nowrap text-foreground/80 font-semibold">{release.timetracked}</td>
-                            <td class="py-1 text-right">{release.dates}</td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
+            <div class="ml-auto flex flex-col items-end">
+                <div class="text-sm text-foreground/60">
+                    Total time tracked:{" "}
+                    <span class="font-semibold text-foreground/80 tabular-nums">
+                        {totalTime}
+                    </span>
+                </div>
+                {project.versions.length > 0 && (
+                    <button
+                        type="button"
+                        data-details-toggle
+                        class="group/toggle inline-flex cursor-pointer items-center gap-1 py-0.5 text-xs text-foreground/45 transition-colors duration-200 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-theme motion-reduce:transition-none"
+                        aria-expanded="false"
+                        aria-controls={detailsId}
+                    >
+                        <ChevronDownIcon
+                            class="size-3.5 shrink-0 transition-transform duration-260 group-aria-expanded/toggle:rotate-180 motion-reduce:transition-none"
+                            width={14}
+                            height={14}
+                            aria-hidden="true"
+                        />
+                        <span>View details</span>
+                        <ChevronDownIcon
+                            class="size-3.5 shrink-0 transition-transform duration-260 group-aria-expanded/toggle:rotate-180 motion-reduce:transition-none"
+                            width={14}
+                            height={14}
+                            aria-hidden="true"
+                        />
+                    </button>
+                )}
+            </div>
         </div>
+        {project.versions.length > 0 && (
+            <div
+                id={detailsId}
+                class="overflow-hidden"
+                data-details-panel
+                hidden
+            >
+                <div class="mt-4  pt-3">
+                    <table
+                        class="w-full text-sm text-foreground/60"
+                        data-project-details
+                    >
+                        <thead>
+                            <tr class="text-left text-xs text-foreground/45">
+                                <th class="pb-1 pr-4 font-medium" scope="col">
+                                    Version
+                                </th>
+                                <th class="pb-1 pr-4 font-medium" scope="col">
+                                    Time Tracked
+                                </th>
+                                <th class="pb-1 text-right font-medium" scope="col">
+                                    Dates
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {project.versions.map((release) => (
+                                <tr>
+                                    <td class="py-1 pr-4 whitespace-nowrap tabular-nums">
+                                        {release.version}
+                                    </td>
+                                    <td class="py-1 pr-4 font-semibold whitespace-nowrap text-foreground/80 tabular-nums">
+                                        {release.timetracked}
+                                    </td>
+                                    <td class="py-1 text-right">
+                                        {release.dates}
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        )}
     </div>
 </article>
+
+<script>
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
+
+    document.addEventListener("click", (event) => {
+        const button =
+            event.target instanceof Element
+                ? event.target.closest<HTMLButtonElement>(
+                      "[data-details-toggle]"
+                  )
+                : null
+        if (!button) return
+        const group = button.closest<HTMLElement>(
+            "[data-project-details-group]"
+        )
+        const label = button.querySelector("span")
+        const panel = group?.querySelector<HTMLElement>("[data-details-panel]")
+        if (!group || !label || !panel) return
+
+        const shouldAnimate = !reducedMotion.matches
+        const startHeight = shouldAnimate
+            ? panel.getBoundingClientRect().height
+            : 0
+        panel.getAnimations().forEach((animation) => animation.cancel())
+
+        const expanded = button.getAttribute("aria-expanded") !== "true"
+        button.setAttribute("aria-expanded", String(expanded))
+        label.textContent = expanded ? "Hide details" : "View details"
+
+        if (!shouldAnimate) {
+            panel.hidden = !expanded
+            return
+        }
+
+        panel.hidden = false
+        const endHeight = expanded ? panel.scrollHeight : 0
+        const animation = panel.animate(
+            [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
+            { duration: 260, easing: "ease-in-out" }
+        )
+        animation.onfinish = () => {
+            if (button.getAttribute("aria-expanded") !== "true") {
+                panel.hidden = true
+            }
+        }
+    })
+</script>
