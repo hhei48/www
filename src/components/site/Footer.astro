@@ -7,9 +7,10 @@ import ThankPeople from "./quotes/ThankPeople.astro"
 
 // Need manual import
 const quotes = [ThankPeople, Age, Dive, Larp, Fall]
+const isHome = (Astro.url.pathname.replace(/\/$/, "") || "/") === "/"
 ---
 
-<div data-quote-footer>
+<div data-quote-footer data-selected={isHome ? "true" : undefined}>
     {quotes.map((Quote, index) => (
         <div data-footer-quote hidden={index !== 0}>
             <Quote />
