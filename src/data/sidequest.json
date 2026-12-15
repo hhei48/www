@@ -1,14 +1,5 @@
 [
     {
-        "title": "Volunteer",
-        "companyName": "Haven Hong Kong",
-        "projectType": "Hackathon",
-        "image": "haven.webp",
-        "jobItems": ["I just helped around with whatever I could"],
-        "date": "Nov 2026",
-        "time": "1 day"
-    },
-    {
         "title": "Lead Co-organizer",
         "companyName": "CampfireHK",
         "projectType": "Hackathon (Game jam)",
@@ -35,6 +26,15 @@
         ],
         "date": "Oct 2025 - Nov 2025",
         "time": "2 months"
+    },
+    {
+        "title": "Volunteer",
+        "companyName": "Haven Hong Kong",
+        "projectType": "Hackathon",
+        "image": "haven.webp",
+        "jobItems": ["I just helped around with whatever I could"],
+        "date": "Nov 2026",
+        "time": "1 day"
     },
     {
         "title": "Failed Organizer",

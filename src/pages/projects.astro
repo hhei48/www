@@ -1,4 +1,5 @@
 ---
+import ChevronDownIcon from "@/assets/icons/chevron-down.svg"
 import GithubIcon from "@/assets/icons/github.svg"
 import RobotIcon from "@/assets/icons/robot.svg"
 import ProjectCard from "@/components/projects/ProjectCard.astro"
@@ -6,6 +7,10 @@ import HeaderLink from "@/components/ui/HeaderLink.astro"
 import SectionHeader from "@/components/ui/SectionHeader.astro"
 import projects from "@/data/projects.json"
 import Page from "@/layouts/Page.astro"
+
+// The 3rd row is shown faded; anything past it is hidden until expanded.
+const hasNarrowOverflow = projects.length > 2
+const hasWideOverflow = projects.length > 4
 ---
 
 <Page title="Projects - Hadrian">
@@ -13,7 +18,7 @@ import Page from "@/layouts/Page.astro"
         class="flex flex-col-reverse items-start sm:flex-row sm:justify-between"
     >
         <SectionHeader
-            description='Featured projects I built as a certified SpaghettiCode™ production engineer. I built these projects either because I need to use them or purely for fun! You can find all of my public repositories on GitHub (top right corner). The "Time Tracked" section reflects my active coding time, tracked using wakapi or hackatime.'
+            description='Featured projects I built as a certified SpaghettiCode™ production engineer. I built these projects either because I need to use them or purely for fun! You can find all of my public repositories on GitHub (top right corner). '
             >projects</SectionHeader
         >
         <HeaderLink
@@ -23,7 +28,7 @@ import Page from "@/layouts/Page.astro"
         />
     </div>
     <div class="p-6 rounded-2xl -mt-6 mb-12 bg-card/35 border-2 border-border">
-        <div class="flex gap-2 mb-2">
+        <div class="flex gap-2 mb-2 items-center">
             <RobotIcon width={20} height={20} aria-hidden="true" />
             <div class="font-bold text-xl">AI Usage</div>
         </div>
@@ -37,15 +42,171 @@ import Page from "@/layouts/Page.astro"
             infrastructure.
         </div>
     </div>
-    <div class="flex flex-col gap-12">
-        {projects.map((project, index) => <ProjectCard project={project} index={index} />)}
-    </div>
-    <div class="text-center mt-16 text-xl">
-        You can find more of my projects on
-        <a
-            class="underline hover:text-theme duration-300 decoration-theme transition-color"
-            href="https://github.com/hhei48?tab=repositories"
-            >GitHub</a
+    <div class="@container">
+        <div
+            class="group/projects"
+            data-projects-expandable
+            data-expanded={hasNarrowOverflow ? "false" : "true"}
         >
+            <div
+                id="projects-grid"
+                class="grid grid-cols-1 gap-6 @min-[856px]:grid-cols-2"
+                data-projects-grid
+            >
+                {projects.map((project, index) => (
+                    <div class="relative flex">
+                        <div class="flex w-full" data-project-card-frame>
+                            <ProjectCard project={project} index={index} />
+                        </div>
+                        <div
+                            aria-hidden="true"
+                            class="pointer-events-none absolute inset-x-0 bottom-0 h-1/5 rounded-b-3xl opacity-0 backdrop-blur-[2px] [mask-image:linear-gradient(to_bottom,transparent,black_50%)] transition-opacity duration-260 ease-in-out motion-reduce:transition-none"
+                            data-project-blur
+                        />
+                    </div>
+                ))}
+            </div>
+            {hasNarrowOverflow && (
+                <button
+                    type="button"
+                    data-projects-toggle
+                    class:list={[
+                        "group/toggle relative z-10 mt-2 flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 bg-linear-to-b from-background/0 via-background via-45% to-background pt-2 pb-1 text-sm font-medium text-foreground/60 transition-[margin-top,padding-top,color] duration-260 ease-in-out group-data-[expanded=false]/projects:-mt-12 group-data-[expanded=false]/projects:pt-8 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-theme motion-reduce:transition-none",
+                        !hasWideOverflow && "@min-[856px]:hidden",
+                    ]}
+                    aria-expanded="false"
+                    aria-controls="projects-grid"
+                >
+                    <ChevronDownIcon
+                        class="size-5 shrink-0 transition-[rotate,color] duration-260 group-aria-expanded/toggle:rotate-180 motion-reduce:transition-none"
+                        width={20}
+                        height={20}
+                        aria-hidden="true"
+                    />
+                    <span>View all</span>
+                    <ChevronDownIcon
+                        class="size-5 shrink-0 transition-[rotate,color] duration-260 group-aria-expanded/toggle:rotate-180 motion-reduce:transition-none"
+                        width={20}
+                        height={20}
+                        aria-hidden="true"
+                    />
+                </button>
+            )}
+        </div>
     </div>
 </Page>
+
+<style>
+    [data-projects-grid]:not([data-open]) > :nth-child(n + 4) {
+        display: none;
+    }
+
+    [data-projects-expandable][data-expanded="false"]
+        [data-projects-grid]
+        > :nth-child(3)
+        [data-project-card-frame] {
+        mask-image: linear-gradient(to bottom, black 10%, transparent 80%);
+    }
+
+    [data-projects-expandable][data-expanded="false"]
+        [data-projects-grid]
+        > :nth-child(3)
+        [data-project-blur] {
+        opacity: 1;
+    }
+
+    @container (min-width: 856px) {
+        [data-projects-grid]:not([data-open]) > :nth-child(n + 4) {
+            display: flex;
+        }
+
+        [data-projects-grid]:not([data-open]) > :nth-child(n + 7) {
+            display: none;
+        }
+
+        [data-projects-expandable][data-expanded="false"]
+            [data-projects-grid]
+            > :nth-child(3)
+            [data-project-card-frame] {
+            mask-image: none;
+        }
+
+        [data-projects-expandable][data-expanded="false"]
+            [data-projects-grid]
+            > :nth-child(3)
+            [data-project-blur] {
+            opacity: 0;
+        }
+
+        [data-projects-expandable][data-expanded="false"]
+            [data-projects-grid]
+            > :is(:nth-child(5), :nth-child(6))
+            [data-project-card-frame] {
+            mask-image: linear-gradient(to bottom, black 10%, transparent 80%);
+        }
+
+        [data-projects-expandable][data-expanded="false"]
+            [data-projects-grid]
+            > :is(:nth-child(5), :nth-child(6))
+            [data-project-blur] {
+            opacity: 1;
+        }
+    }
+</style>
+
+<script>
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
+
+    document.addEventListener("click", (event) => {
+        const button =
+            event.target instanceof Element
+                ? event.target.closest<HTMLButtonElement>(
+                      "[data-projects-toggle]"
+                  )
+                : null
+        if (!button) return
+
+        const group = button.closest<HTMLElement>("[data-projects-expandable]")
+        const label = button.querySelector("span")
+        const grid = group?.querySelector<HTMLElement>("[data-projects-grid]")
+        if (!group || !label || !grid) return
+
+        const shouldAnimate = !reducedMotion.matches
+        const startHeight = shouldAnimate
+            ? grid.getBoundingClientRect().height
+            : 0
+        grid.getAnimations().forEach((animation) => animation.cancel())
+
+        const expanded = button.getAttribute("aria-expanded") !== "true"
+        button.setAttribute("aria-expanded", String(expanded))
+        group.dataset.expanded = String(expanded)
+        label.textContent = expanded ? "View less" : "View all"
+
+        if (!shouldAnimate) {
+            grid.toggleAttribute("data-open", expanded)
+            return
+        }
+
+        if (expanded) {
+            grid.setAttribute("data-open", "")
+        } else {
+            grid.removeAttribute("data-open")
+        }
+        const endHeight = grid.getBoundingClientRect().height
+        if (!expanded) {
+            grid.setAttribute("data-open", "")
+        }
+
+        grid.style.overflow = "hidden"
+        const animation = grid.animate(
+            [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
+            { duration: 260, easing: "ease-in-out" }
+        )
+        animation.onfinish = () => {
+            if (button.getAttribute("aria-expanded") !== "true") {
+                grid.removeAttribute("data-open")
+            }
+            grid.style.overflow = ""
+        }
+    })
+</script>

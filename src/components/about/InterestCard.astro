@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets"
 import type { ImageMetadata } from "astro"
+import ChevronDownIcon from "@/assets/icons/chevron-down.svg"
 import type interests from "@/data/about.json"
 
 interface Props {
@@ -19,6 +20,7 @@ const image = interest.image
     : undefined
 if (interest.image && !image)
     throw new Error(`Missing About image: ${interest.image}`)
+const descriptionId = `interest-description-${position}`
 ---
 
 <article
@@ -45,8 +47,154 @@ if (interest.image && !image)
                 {interest.title}
             </div>
         </div>
-        <p class="text-base leading-7 text-foreground/60">
-            {interest.description}
-        </p>
+        <div
+            class="group/desc"
+            data-interest-description
+            data-overflow="false"
+            data-expanded="false"
+        >
+            <div
+                id={descriptionId}
+                class="relative overflow-hidden"
+                data-interest-panel
+                data-clamped
+            >
+                <p
+                    class="text-base leading-7 text-foreground/60 group-data-[overflow=true]/desc:group-data-[expanded=false]/desc:[mask-image:linear-gradient(to_bottom,black_50%,transparent)]"
+                    data-interest-text
+                >
+                    {interest.description}
+                </p>
+                <div
+                    aria-hidden="true"
+                    class="pointer-events-none absolute inset-x-0 bottom-0 h-14 opacity-0 backdrop-blur-[1.5px] [mask-image:linear-gradient(to_bottom,transparent,black_65%)] transition-opacity duration-260 ease-in-out group-data-[overflow=true]/desc:group-data-[expanded=false]/desc:opacity-100 motion-reduce:transition-none"
+                    data-interest-blur
+                />
+            </div>
+            <button
+                type="button"
+                data-interest-toggle
+                class="group/toggle relative z-10 -mt-8 hidden min-h-11 w-full cursor-pointer items-center justify-center gap-2 bg-linear-to-b from-background/0 via-background via-45% to-background pt-6 pb-1 text-sm text-foreground/60 transition-[margin-top,padding-top,opacity,color] duration-260 ease-in-out group-data-[overflow=true]/desc:flex group-data-[expanded=true]/desc:mt-1 group-data-[expanded=true]/desc:pt-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-theme motion-reduce:transition-none"
+                aria-expanded="false"
+                aria-controls={descriptionId}
+            >
+                <ChevronDownIcon
+                    class="size-5 shrink-0 transition-[rotate,color] duration-260 group-aria-expanded/toggle:rotate-180 motion-reduce:transition-none"
+                    width={20}
+                    height={20}
+                    aria-hidden="true"
+                />
+                <span>View more</span>
+                <ChevronDownIcon
+                    class="size-5 shrink-0 transition-[rotate,color] duration-260 group-aria-expanded/toggle:rotate-180 motion-reduce:transition-none"
+                    width={20}
+                    height={20}
+                    aria-hidden="true"
+                />
+            </button>
+        </div>
     </div>
 </article>
+
+<style>
+    [data-interest-panel][data-clamped] {
+        max-height: 8.75rem;
+    }
+</style>
+
+<script>
+    const LINE_LIMIT = 5
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
+
+    const measureInterest = (desc: HTMLElement) => {
+        const text = desc.querySelector<HTMLElement>("[data-interest-text]")
+        if (!text || text.getClientRects().length === 0) return
+
+        const lineHeight = Number.parseFloat(
+            getComputedStyle(text).lineHeight
+        )
+        if (!Number.isFinite(lineHeight) || lineHeight <= 0) return
+
+        const maxHeight = lineHeight * LINE_LIMIT
+        desc.dataset.overflow = String(text.scrollHeight > maxHeight + 1)
+    }
+
+    const measureAllInterests = () => {
+        document
+            .querySelectorAll<HTMLElement>("[data-interest-description]")
+            .forEach(measureInterest)
+    }
+
+    const observer = new ResizeObserver((entries) => {
+        for (const entry of entries) {
+            if (entry.target instanceof HTMLElement) {
+                measureInterest(entry.target)
+            }
+        }
+    })
+
+    const observeInterests = () => {
+        observer.disconnect()
+        document
+            .querySelectorAll<HTMLElement>("[data-interest-description]")
+            .forEach((desc) => {
+                observer.observe(desc)
+                measureInterest(desc)
+            })
+    }
+
+    document.addEventListener("astro:page-load", observeInterests)
+    document.addEventListener("interest:measure", measureAllInterests)
+    document.fonts?.ready.then(measureAllInterests)
+
+    document.addEventListener("click", (event) => {
+        const button =
+            event.target instanceof Element
+                ? event.target.closest<HTMLButtonElement>(
+                      "[data-interest-toggle]"
+                  )
+                : null
+        if (!button) return
+
+        const desc = button.closest<HTMLElement>("[data-interest-description]")
+        const label = button.querySelector("span")
+        const panel = desc?.querySelector<HTMLElement>("[data-interest-panel]")
+        if (!desc || !label || !panel) return
+
+        const shouldAnimate = !reducedMotion.matches
+        const startHeight = shouldAnimate
+            ? panel.getBoundingClientRect().height
+            : 0
+        panel.getAnimations().forEach((animation) => animation.cancel())
+
+        const expanded = button.getAttribute("aria-expanded") !== "true"
+        button.setAttribute("aria-expanded", String(expanded))
+        desc.dataset.expanded = String(expanded)
+        label.textContent = expanded ? "View less" : "View more"
+
+        if (!shouldAnimate) {
+            panel.toggleAttribute("data-clamped", !expanded)
+            return
+        }
+
+        if (expanded) {
+            panel.removeAttribute("data-clamped")
+        } else {
+            panel.setAttribute("data-clamped", "")
+        }
+        const endHeight = panel.getBoundingClientRect().height
+        if (!expanded) {
+            panel.removeAttribute("data-clamped")
+        }
+
+        const animation = panel.animate(
+            [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
+            { duration: 260, easing: "ease-in-out" }
+        )
+        animation.onfinish = () => {
+            if (button.getAttribute("aria-expanded") !== "true") {
+                panel.setAttribute("data-clamped", "")
+            }
+        }
+    })
+</script>

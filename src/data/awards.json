@@ -1,10 +1,11 @@
 [
     {
-        "achievement": "Distinction",
-        "title": "Canadian Computing Competition (Senior)",
-        "institution": "University of Waterloo",
-        "date": "Feb 2026",
-        "image": "ccc.webp"
+        "achievement": "Silver Prize, Finalist",
+        "title": "Hong Kong Secondary School Coding Competition 2025",
+        "institution": "City University of Hong Kong",
+        "ranking": "Final: 21 / 92, Heat: 53 / 464",
+        "date": "Jul 2025",
+        "image": "hksscc-2025.webp"
     },
     {
         "achievement": "Top 9%, Distinction",
@@ -23,12 +24,11 @@
         "image": "leetcode-contest.webp"
     },
     {
-        "achievement": "Silver Prize, Finalist",
-        "title": "Hong Kong Secondary School Coding Competition 2025",
-        "institution": "City University of Hong Kong",
-        "ranking": "Final: 21 / 92, Heat: 53 / 464",
-        "date": "Jul 2025",
-        "image": "hksscc-2025.webp"
+        "achievement": "Distinction",
+        "title": "Canadian Computing Competition (Senior)",
+        "institution": "University of Waterloo",
+        "date": "Feb 2026",
+        "image": "ccc.webp"
     },
     {
         "achievement": "Fr. McGaley Memorial Award",

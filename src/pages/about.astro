@@ -1,8 +1,11 @@
 ---
+import ChevronDownIcon from "@/assets/icons/chevron-down.svg"
 import InterestCard from "@/components/about/InterestCard.astro"
 import SectionHeader from "@/components/ui/SectionHeader.astro"
 import interests from "@/data/about.json"
 import Page from "@/layouts/Page.astro"
+
+const hasOverflow = interests.length > 5
 ---
 
 <Page title="About - Hadrian">
@@ -10,9 +13,145 @@ import Page from "@/layouts/Page.astro"
         description="Things The 5+2 Eyes already know about me, so I might as well share them."
         >about</SectionHeader
     >
-    <div class="grid grid-cols-1 gap-8 ps-2 sm:ps-4 lg:ps-12">
-        {interests.map((interest, index) => (
-            <InterestCard interest={interest} position={index + 1} total={interests.length} />
-        ))}
+    <div
+        class="group/about ps-2 sm:ps-4 lg:ps-12"
+        data-about-expandable
+        data-expanded={hasOverflow ? "false" : "true"}
+    >
+        <div id="more-about" class="grid grid-cols-1 gap-8" data-about-grid>
+            {interests.map((interest, index) => {
+                const isOverflow = index >= 5
+                const isFifthRow = hasOverflow && index === 4
+                return (
+                    <div
+                        class="relative"
+                        data-about-overflow={isOverflow ? "" : undefined}
+                        data-about-fifth-row={isFifthRow ? "" : undefined}
+                    >
+                        <div data-about-card-frame>
+                            <InterestCard
+                                interest={interest}
+                                position={index + 1}
+                                total={interests.length}
+                            />
+                        </div>
+                        {isFifthRow && (
+                            <div
+                                aria-hidden="true"
+                                class="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 opacity-0 backdrop-blur-[2px] [mask-image:linear-gradient(to_bottom,transparent,black_65%)] transition-opacity duration-260 ease-in-out motion-reduce:transition-none"
+                                data-about-fifth-row-blur
+                            />
+                        )}
+                    </div>
+                )
+            })}
+        </div>
+        {hasOverflow && (
+            <button
+                type="button"
+                data-about-toggle
+                class="group/toggle relative z-20 mt-4 flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 bg-linear-to-b from-background/0 via-background via-45% to-background pt-2 pb-1 text-sm font-medium text-foreground/60 transition-[margin-top,padding-top,color] duration-260 ease-in-out group-data-[expanded=false]/about:-mt-12 group-data-[expanded=false]/about:pt-8 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-theme motion-reduce:transition-none"
+                aria-expanded="false"
+                aria-controls="more-about"
+            >
+                <ChevronDownIcon
+                    class="size-5 shrink-0 transition-[rotate,color] duration-260 group-aria-expanded/toggle:rotate-180 motion-reduce:transition-none"
+                    width={20}
+                    height={20}
+                    aria-hidden="true"
+                />
+                <span>View all</span>
+                <ChevronDownIcon
+                    class="size-5 shrink-0 transition-[rotate,color] duration-260 group-aria-expanded/toggle:rotate-180 motion-reduce:transition-none"
+                    width={20}
+                    height={20}
+                    aria-hidden="true"
+                />
+            </button>
+        )}
     </div>
 </Page>
+
+<style>
+    [data-about-grid]:not([data-open]) [data-about-overflow] {
+        display: none;
+    }
+
+    [data-about-expandable][data-expanded="false"]
+        [data-about-fifth-row]
+        [data-about-card-frame] {
+        mask-image: linear-gradient(to bottom, black 45%, transparent);
+    }
+
+    [data-about-expandable][data-expanded="false"]
+        [data-about-fifth-row]
+        [data-about-fifth-row-blur] {
+        opacity: 1;
+    }
+
+    [data-about-expandable][data-expanded="false"]
+        [data-about-fifth-row]
+        :global([data-interest-toggle]) {
+        opacity: 0;
+        pointer-events: none;
+    }
+</style>
+
+<script>
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
+
+    document.addEventListener("click", (event) => {
+        const button =
+            event.target instanceof Element
+                ? event.target.closest<HTMLButtonElement>("[data-about-toggle]")
+                : null
+        if (!button) return
+
+        const group = button.closest<HTMLElement>("[data-about-expandable]")
+        const label = button.querySelector("span")
+        const grid = group?.querySelector<HTMLElement>("[data-about-grid]")
+        if (!group || !label || !grid) return
+
+        const shouldAnimate = !reducedMotion.matches
+        const startHeight = shouldAnimate
+            ? grid.getBoundingClientRect().height
+            : 0
+        grid.getAnimations().forEach((animation) => animation.cancel())
+
+        const expanded = button.getAttribute("aria-expanded") !== "true"
+        button.setAttribute("aria-expanded", String(expanded))
+        group.dataset.expanded = String(expanded)
+        label.textContent = expanded ? "View less" : "View all"
+
+        if (!shouldAnimate) {
+            grid.toggleAttribute("data-open", expanded)
+            if (expanded) {
+                document.dispatchEvent(new CustomEvent("interest:measure"))
+            }
+            return
+        }
+
+        if (expanded) {
+            grid.setAttribute("data-open", "")
+            document.dispatchEvent(new CustomEvent("interest:measure"))
+        } else {
+            grid.removeAttribute("data-open")
+        }
+        const endHeight = grid.getBoundingClientRect().height
+        if (!expanded) {
+            grid.setAttribute("data-open", "")
+        }
+
+        grid.style.overflow = "hidden"
+        const animation = grid.animate(
+            [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
+            { duration: 260, easing: "ease-in-out" }
+        )
+        animation.onfinish = () => {
+            if (button.getAttribute("aria-expanded") !== "true") {
+                grid.removeAttribute("data-open")
+            }
+            grid.style.overflow = ""
+        }
+    })
+</script>
