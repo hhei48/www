@@ -42,7 +42,6 @@ const hasMore = items.length > previewCount
 <script>
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
 
-    // One listener also handles cards inserted by Astro page navigation.
     document.addEventListener("click", (event) => {
         const button =
             event.target instanceof Element
@@ -62,7 +61,6 @@ const hasMore = items.length > previewCount
         const startHeight = shouldAnimate
             ? list.getBoundingClientRect().height
             : 0
-        // Capture the current height before reversing an unfinished animation.
         list.getAnimations().forEach((animation) => animation.cancel())
 
         const expanded = button.getAttribute("aria-expanded") !== "true"
